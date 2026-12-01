@@ -58,7 +58,7 @@
         The fizzbuzz-image class sizes the assignment image.
         This image identifies the FizzBuzz assignment page.
     -->
-    <img src="images/fizzbuzz.png"
+    <img src="images/Fizzbuzz.png"
          alt="FizzBuzz assignment graphic"
          class="fizzbuzz-image">
 
