@@ -1,12 +1,3 @@
-document.addEventListener("DOMContentLoaded", () => {
-
-    const form =
-        document.getElementById("fizzBuzzForm");
-
-    form.addEventListener("submit", generateFizzBuzz);
-
-});
-
 function generateFizzBuzz(event) {
 
     event.preventDefault();
@@ -88,3 +79,12 @@ function generateFizzBuzz(event) {
     document.getElementById("results").innerHTML =
         `<h3 class="results-heading">Results</h3>${html}`;
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const form =
+        document.getElementById("fizzBuzzForm");
+
+    form.addEventListener("submit", generateFizzBuzz);
+
+});
