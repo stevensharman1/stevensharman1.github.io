@@ -159,7 +159,7 @@ $showOutput = $_SERVER['REQUEST_METHOD'] === 'POST'
                                 <?php if ($course['link'] !== ''): ?>
                                     <a href="<?= clean($course['link']) ?>"><?= clean($course['name']) ?></a>
                                 <?php else: ?>
-                                    <?= clean($course['name']) ?>
+                                    <?= clean($course['name']) ?>:
                                 <?php endif; ?>
                             </strong>
 
