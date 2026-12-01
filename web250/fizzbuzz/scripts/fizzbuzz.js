@@ -80,7 +80,8 @@ function generateFizzBuzz(event) {
         `<h3 class="results-heading">Results</h3>${html}`;
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+/* The fizzBuzzForm id allows JavaScript to locate the form and process submissions. */
+document.addEventListener("DOMContentLoaded", function () {
 
     const form =
         document.getElementById("fizzBuzzForm");
