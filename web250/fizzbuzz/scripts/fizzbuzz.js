@@ -58,7 +58,7 @@ function generateFizzBuzz(event) {
     fullName += " " + lastName;
 
     let output =
-        `<h3>Welcome, ${fullName}!</h3><ol>`;
+        `<h3 class="results-heading">Welcome, ${fullName}!</h3><ol>`;
 
     for (let i = 1; i <= count; i++) {
 
