@@ -92,7 +92,7 @@ main figure figcaption {
     font-style: italic;
 }
 
-/* Site Logo */
+/* The site-logo class sizes and centers the shared mascot logo. */
 
 .site-logo {
     width: 100px;
@@ -100,6 +100,15 @@ main figure figcaption {
     display: block;
     margin: 15px auto;
     border-radius: 50%;
+}
+
+/* The fizzbuzz-image class sizes and centers the assignment image. */
+
+.fizzbuzz-image {
+    display: block;
+    max-width: 250px;
+    height: auto;
+    margin: 1rem auto;
 }
 
 /* Footer */
@@ -158,11 +167,17 @@ footer p {
     float: left;
 }
 
-/* FizzBuzz */
+/* =========================
+   FizzBuzz Assignment
+   ========================= */
+
+/* The fizzbuzz-form class styles the assignment form layout. */
 
 .fizzbuzz-form {
     margin: 1rem auto;
 }
+
+/* The form-row class keeps related inputs grouped into rows. */
 
 .form-row {
     display: flex;
@@ -188,7 +203,10 @@ footer p {
 
 .fizzbuzz-form button {
     background-color: #8F4325;
+
+    /* White text provides readable contrast against the dark brown button. */
     color: white;
+
     border: none;
     border-radius: 4px;
     padding: 10px 18px;
@@ -199,13 +217,19 @@ footer p {
     background-color: #B65C32;
 }
 
+/* The results id identifies the area where JavaScript inserts output. */
+
 #results {
     margin-top: 2rem;
 }
 
+/* The results-heading class styles the Results heading. */
+
 .results-heading {
     text-align: center;
 }
+
+/* The welcome-message class styles the personalized greeting. */
 
 .welcome-message {
     text-align: center;
