@@ -333,7 +333,7 @@ $cars = $stmt->get_result();
          class="site-logo">
 
     <!-- This image provides a page image separate from the favicon. -->
-    <img src="../carapp/images/chrysler-300c.png"
+    <img src="web250/carapp2/images/chrysler-300c.png"
          alt="Chrysler 300C used car"
          class="car-image">
 
