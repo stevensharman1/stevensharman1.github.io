@@ -20,6 +20,3 @@
 <!-- Vicunadator validator. -->
 <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js"
         defer></script>
-
-</body>
-</html>
