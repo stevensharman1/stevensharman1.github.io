@@ -3,11 +3,14 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Steven Sharman's Sneaky Snake ✦ WEB250 ✦ FizzBuzz!</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
     <link rel="preconnect"
           href="https://fonts.gstatic.com"
           crossorigin>
@@ -15,7 +18,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap"
           rel="stylesheet">
 
-    <link rel="stylesheet" href="styles/default.css">
+    <link rel="stylesheet"
+          href="styles/default.css">
 
     <link rel="icon"
           href="../images/favicon.svg"
@@ -146,12 +150,18 @@
         </div>
 
         <button type="submit">
-            Generate FizzBuzz
+            Generate Results
         </button>
 
     </form>
 
-    <section id="results"></section>
+    <section id="results">
+
+        <h3 class="results-heading">
+            Results
+        </h3>
+
+    </section>
 
 </main>
 
