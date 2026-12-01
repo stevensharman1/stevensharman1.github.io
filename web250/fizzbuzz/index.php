@@ -36,12 +36,16 @@
 
     <h1>Steven Sharman's Sneaky Snake ✦ WEB250</h1>
 
+    <!--
+        The site-logo class sizes and centers the shared mascot logo.
+    -->
     <img src="../images/favicon.svg"
          alt="Sneaky Snake logo"
          class="site-logo">
 
     <nav>
-        <a href="../">WEB250 Home</a>
+        <a href="../">WEB250 Home</a> |
+        <a href="index.php">FizzBuzz!</a>
     </nav>
 
 </header>
@@ -50,9 +54,24 @@
 
     <h2>FizzBuzz!</h2>
 
+    <!--
+        The fizzbuzz-image class sizes the assignment image.
+        This image identifies the FizzBuzz assignment page.
+    -->
+    <img src="images/fizzbuzz.png"
+         alt="FizzBuzz assignment graphic"
+         class="fizzbuzz-image">
+
+    <!--
+        The fizzbuzz-form class styles the form.
+        The fizzBuzzForm id allows JavaScript to process submissions.
+    -->
     <form id="fizzBuzzForm"
           class="fizzbuzz-form">
 
+        <!--
+            This div uses the form-row class to keep name fields on one row.
+        -->
         <div class="form-row">
 
             <label for="firstName">
@@ -81,6 +100,9 @@
 
         </div>
 
+        <!--
+            This div uses the form-row class to group the count inputs.
+        -->
         <div class="form-row">
 
             <label for="defaultWord">
@@ -100,6 +122,9 @@
 
         </div>
 
+        <!--
+            This div uses the form-row class to group words and divisors.
+        -->
         <div class="form-row">
 
             <label for="word1">
@@ -155,6 +180,9 @@
 
     </form>
 
+    <!--
+        The results id allows JavaScript to insert generated output.
+    -->
     <section id="results">
 
         <h3 class="results-heading">
