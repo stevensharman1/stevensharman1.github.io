@@ -110,11 +110,14 @@ input:focus {
     outline: 2px solid #8F4325;
 }
 
-/* Vehicle form uses two columns to reduce scrolling. */
+/* Vehicle form spreads fields across four columns. */
 .vehicle-form-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px 20px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
 }
 
 /* Keeps each vehicle label and input together. */
@@ -122,13 +125,21 @@ input:focus {
     display: flex;
     flex-direction: column;
     min-width: 0;
+    width: 100%;
 }
 
-/* Makes the vehicle form buttons span both columns. */
+/* Makes vehicle inputs fill their grid columns. */
+.vehicle-field input {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Makes vehicle form buttons span the entire row. */
 .vehicle-form-grid button {
     grid-column: 1 / -1;
 }
 
+/* Buttons */
 button {
     padding: 10px 16px;
     margin-top: 12px;
@@ -214,8 +225,33 @@ footer p {
     margin: 5px;
 }
 
-/* Responsive layout */
-@media screen and (max-width: 700px) {
+/* Keeps the site logo visible and appropriately sized. */
+.site-logo {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    display: block;
+    margin: 10px auto;
+}
+
+/* Styles the Chrysler 300C image. */
+.car-image {
+    width: 300px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 15px auto;
+}
+
+/* Medium screens use two vehicle form columns. */
+@media screen and (max-width: 1000px) {
+    .vehicle-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Responsive layout for phones. */
+@media screen and (max-width: 600px) {
     body {
         padding: 8px;
     }
@@ -237,26 +273,8 @@ footer p {
         font-size: 0.8rem;
     }
 
-    /* Stacks vehicle fields on smaller screens. */
+    /* Stacks vehicle fields into one column on phones. */
     .vehicle-form-grid {
         grid-template-columns: 1fr;
     }
-}
-
-/* Keeps the site logo visible and appropriately sized. */
-.site-logo {
-    width: 90px;
-    height: 90px;
-    object-fit: contain;
-    display: block;
-    margin: 10px auto;
-}
-
-/* Styles the Chrysler 300C image. */
-.car-image {
-    width: 300px;
-    max-width: 100%;
-    height: auto;
-    display: block;
-    margin: 15px auto;
 }
