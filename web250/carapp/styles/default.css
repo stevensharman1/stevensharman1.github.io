@@ -81,12 +81,12 @@ section {
     font-weight: bold;
 }
 
-/* Forms */
+/* General forms */
 form {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    max-width: 600px;
+    max-width: 100%;
 }
 
 label {
@@ -108,6 +108,25 @@ input {
 
 input:focus {
     outline: 2px solid #8F4325;
+}
+
+/* Vehicle form uses two columns to reduce scrolling. */
+.vehicle-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 20px;
+}
+
+/* Keeps each vehicle label and input together. */
+.vehicle-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* Makes the vehicle form buttons span both columns. */
+.vehicle-form-grid button {
+    grid-column: 1 / -1;
 }
 
 button {
@@ -216,6 +235,11 @@ footer p {
 
     #Grid {
         font-size: 0.8rem;
+    }
+
+    /* Stacks vehicle fields on smaller screens. */
+    .vehicle-form-grid {
+        grid-template-columns: 1fr;
     }
 }
 
