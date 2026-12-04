@@ -147,6 +147,38 @@ function fieldValue($car, $field) {
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="styles/default.css">
+
+    <!-- Responsive two-column vehicle form styling. -->
+    <style>
+        .vehicle-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px 25px;
+            max-width: 1100px;
+            margin: 20px 0;
+        }
+
+        /* Keeps each label above its corresponding input. */
+        .vehicle-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .vehicle-field input {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Uses one column on smaller screens. */
+        @media screen and (max-width: 650px) {
+            .vehicle-form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
     <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 
     <!-- Accumulus Validator -->
@@ -157,8 +189,7 @@ function fieldValue($car, $field) {
 
 <!-- Classes are reusable CSS selectors for styling groups of elements.
 IDs identify individual elements for unique styling and targeting.
-The div below groups the inventory table for responsive scrolling.
-No span elements are needed because inline grouping is not required. -->
+The div below groups the inventory table for responsive scrolling. -->
 
 <header>
     <h1>Steven Sharman’s Sneaky Snake ✦ WEB250</h1>
@@ -187,77 +218,112 @@ No span elements are needed because inline grouping is not required. -->
 
         <!-- The form class allows consistent form styling.
         Each input ID connects its label to the correct field.
-        The ORIGINAL_VIN field identifies the vehicle being edited. -->
+        ORIGINAL_VIN identifies the vehicle being edited. -->
 
-        <form method="post" action="index.php">
+        <form method="post" action="index.php" class="vehicle-form">
+
             <input type="hidden" name="ORIGINAL_VIN"
                 value="<?= fieldValue($editCar ?? [], "VIN") ?>">
 
-            <!-- The car-image class controls the image size and placement. -->
+            <!-- The car-image class controls image size and placement. -->
             <img src="images/Black%20Chrysler%20300C%20Vector%20Illustration.png"
                 alt="Black Chrysler 300C" class="car-image">
 
-            <label for="VIN">VIN:</label>
-            <input id="VIN" name="VIN" type="text" maxlength="17"
-                minlength="17" required value="<?= fieldValue($editCar ?? [], "VIN") ?>">
+            <!-- Groups vehicle fields into a responsive two-column layout. -->
+            <div class="vehicle-form-grid">
 
-            <label for="YEAR">Year:</label>
-            <input id="YEAR" name="YEAR" type="number" min="1900"
-                required value="<?= fieldValue($editCar ?? [], "YEAR") ?>">
+                <div class="vehicle-field">
+                    <label for="VIN">VIN:</label>
+                    <input id="VIN" name="VIN" type="text" maxlength="17"
+                        minlength="17" required
+                        value="<?= fieldValue($editCar ?? [], "VIN") ?>">
+                </div>
 
-            <label for="Make">Make:</label>
-            <input id="Make" name="Make" type="text" required
-                value="<?= fieldValue($editCar ?? [], "Make") ?>">
+                <div class="vehicle-field">
+                    <label for="YEAR">Year:</label>
+                    <input id="YEAR" name="YEAR" type="number" min="1900"
+                        required value="<?= fieldValue($editCar ?? [], "YEAR") ?>">
+                </div>
 
-            <label for="Model">Model:</label>
-            <input id="Model" name="Model" type="text" required
-                value="<?= fieldValue($editCar ?? [], "Model") ?>">
+                <div class="vehicle-field">
+                    <label for="Make">Make:</label>
+                    <input id="Make" name="Make" type="text" required
+                        value="<?= fieldValue($editCar ?? [], "Make") ?>">
+                </div>
 
-            <label for="TRIM">Trim:</label>
-            <input id="TRIM" name="TRIM" type="text"
-                value="<?= fieldValue($editCar ?? [], "TRIM") ?>">
+                <div class="vehicle-field">
+                    <label for="Model">Model:</label>
+                    <input id="Model" name="Model" type="text" required
+                        value="<?= fieldValue($editCar ?? [], "Model") ?>">
+                </div>
 
-            <label for="EXT_COLOR">Exterior Color:</label>
-            <input id="EXT_COLOR" name="EXT_COLOR" type="text"
-                value="<?= fieldValue($editCar ?? [], "EXT_COLOR") ?>">
+                <div class="vehicle-field">
+                    <label for="TRIM">Trim:</label>
+                    <input id="TRIM" name="TRIM" type="text"
+                        value="<?= fieldValue($editCar ?? [], "TRIM") ?>">
+                </div>
 
-            <label for="INT_COLOR">Interior Color:</label>
-            <input id="INT_COLOR" name="INT_COLOR" type="text"
-                value="<?= fieldValue($editCar ?? [], "INT_COLOR") ?>">
+                <div class="vehicle-field">
+                    <label for="MILEAGE">Mileage:</label>
+                    <input id="MILEAGE" name="MILEAGE" type="number" min="0"
+                        value="<?= fieldValue($editCar ?? [], "MILEAGE") ?: "0" ?>">
+                </div>
 
-            <label for="ASKING_PRICE">Asking Price:</label>
-            <input id="ASKING_PRICE" name="ASKING_PRICE" type="number"
-                min="0" step="0.01" required
-                value="<?= fieldValue($editCar ?? [], "ASKING_PRICE") ?>">
+                <div class="vehicle-field">
+                    <label for="EXT_COLOR">Exterior Color:</label>
+                    <input id="EXT_COLOR" name="EXT_COLOR" type="text"
+                        value="<?= fieldValue($editCar ?? [], "EXT_COLOR") ?>">
+                </div>
 
-            <label for="SALE_PRICE">Sale Price:</label>
-            <input id="SALE_PRICE" name="SALE_PRICE" type="number"
-                min="0" step="0.01"
-                value="<?= fieldValue($editCar ?? [], "SALE_PRICE") ?: "0" ?>">
+                <div class="vehicle-field">
+                    <label for="INT_COLOR">Interior Color:</label>
+                    <input id="INT_COLOR" name="INT_COLOR" type="text"
+                        value="<?= fieldValue($editCar ?? [], "INT_COLOR") ?>">
+                </div>
 
-            <label for="PURCHASE_PRICE">Purchase Price:</label>
-            <input id="PURCHASE_PRICE" name="PURCHASE_PRICE" type="number"
-                min="0" step="0.01"
-                value="<?= fieldValue($editCar ?? [], "PURCHASE_PRICE") ?: "0" ?>">
+                <div class="vehicle-field">
+                    <label for="ASKING_PRICE">Asking Price:</label>
+                    <input id="ASKING_PRICE" name="ASKING_PRICE" type="number"
+                        min="0" step="0.01" required
+                        value="<?= fieldValue($editCar ?? [], "ASKING_PRICE") ?>">
+                </div>
 
-            <label for="MILEAGE">Mileage:</label>
-            <input id="MILEAGE" name="MILEAGE" type="number" min="0"
-                value="<?= fieldValue($editCar ?? [], "MILEAGE") ?: "0" ?>">
+                <div class="vehicle-field">
+                    <label for="SALE_PRICE">Sale Price:</label>
+                    <input id="SALE_PRICE" name="SALE_PRICE" type="number"
+                        min="0" step="0.01"
+                        value="<?= fieldValue($editCar ?? [], "SALE_PRICE") ?: "0" ?>">
+                </div>
 
-            <label for="TRANSMISSION">Transmission:</label>
-            <input id="TRANSMISSION" name="TRANSMISSION" type="text"
-                value="<?= fieldValue($editCar ?? [], "TRANSMISSION") ?>">
+                <div class="vehicle-field">
+                    <label for="PURCHASE_PRICE">Purchase Price:</label>
+                    <input id="PURCHASE_PRICE" name="PURCHASE_PRICE" type="number"
+                        min="0" step="0.01"
+                        value="<?= fieldValue($editCar ?? [], "PURCHASE_PRICE") ?: "0" ?>">
+                </div>
 
-            <!-- Text fields accept dates in YYYY-MM-DD format. -->
-            <label for="PURCHASE_DATE">Purchase Date:</label>
-            <input id="PURCHASE_DATE" name="PURCHASE_DATE" type="text"
-                placeholder="YYYY-MM-DD"
-                value="<?= fieldValue($editCar ?? [], "PURCHASE_DATE") ?>">
+                <div class="vehicle-field">
+                    <label for="TRANSMISSION">Transmission:</label>
+                    <input id="TRANSMISSION" name="TRANSMISSION" type="text"
+                        value="<?= fieldValue($editCar ?? [], "TRANSMISSION") ?>">
+                </div>
 
-            <label for="SALE_DATE">Sale Date:</label>
-            <input id="SALE_DATE" name="SALE_DATE" type="text"
-                placeholder="YYYY-MM-DD"
-                value="<?= fieldValue($editCar ?? [], "SALE_DATE") ?>">
+                <!-- Date fields use YYYY-MM-DD format. -->
+                <div class="vehicle-field">
+                    <label for="PURCHASE_DATE">Purchase Date:</label>
+                    <input id="PURCHASE_DATE" name="PURCHASE_DATE" type="text"
+                        placeholder="YYYY-MM-DD"
+                        value="<?= fieldValue($editCar ?? [], "PURCHASE_DATE") ?>">
+                </div>
+
+                <div class="vehicle-field">
+                    <label for="SALE_DATE">Sale Date:</label>
+                    <input id="SALE_DATE" name="SALE_DATE" type="text"
+                        placeholder="YYYY-MM-DD"
+                        value="<?= fieldValue($editCar ?? [], "SALE_DATE") ?>">
+                </div>
+
+            </div>
 
             <button type="submit" name="save">
                 <?= $editCar ? "Update Vehicle" : "Add Vehicle" ?>
@@ -266,6 +332,7 @@ No span elements are needed because inline grouping is not required. -->
             <?php if ($editCar): ?>
                 <a href="index.php">Cancel Edit</a>
             <?php endif; ?>
+
         </form>
     </section>
 
@@ -274,11 +341,9 @@ No span elements are needed because inline grouping is not required. -->
 
         <?php if ($result && $result->num_rows > 0): ?>
 
-            <!-- This div is needed to allow horizontal scrolling
-            when the inventory table is wider than the screen.
-            The table-wrapper class provides the scrolling CSS. -->
-
+            <!-- Allows horizontal scrolling when the table is wider than the screen. -->
             <div class="table-wrapper">
+
                 <table id="Grid">
                     <thead>
                         <tr>
@@ -319,13 +384,16 @@ No span elements are needed because inline grouping is not required. -->
                                 <td><?= fieldValue($car, "TRANSMISSION") ?></td>
                                 <td><?= fieldValue($car, "PURCHASE_DATE") ?></td>
                                 <td><?= fieldValue($car, "SALE_DATE") ?></td>
+
                                 <td>
                                     <a href="index.php?edit=<?= urlencode($car["VIN"]) ?>">Edit</a>
 
                                     <form method="post" action="index.php"
                                         onsubmit="return confirm('Delete this vehicle?');">
+
                                         <input type="hidden" name="VIN"
                                             value="<?= fieldValue($car, "VIN") ?>">
+
                                         <button type="submit" name="delete">Delete</button>
                                     </form>
                                 </td>
@@ -333,11 +401,13 @@ No span elements are needed because inline grouping is not required. -->
                         <?php endwhile; ?>
                     </tbody>
                 </table>
+
             </div>
 
         <?php else: ?>
             <p>No vehicles are currently in the inventory.</p>
         <?php endif; ?>
+
     </section>
 
 </main>
