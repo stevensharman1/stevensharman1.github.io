@@ -337,7 +337,7 @@ $pageHeading = $showOutput ? 'Introduction' : 'Introduction Form';
 
         <a href="../joyofphp/home.php">Sam's Used Cars</a> |
 
-        <a href="../joyofphp/">Joy of PHP</a> |
+        <a href="../joyofphp/">Joy of PHP</a> 
     </nav>
 
 </header>
