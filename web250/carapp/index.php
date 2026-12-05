@@ -230,7 +230,7 @@ function fieldValue($car, $field) {
         rel="stylesheet">
 
     <!-- External stylesheet keeps presentation separate from page content. -->
-    <link rel="stylesheet" href="carapp/styles/default.css">
+    <link rel="stylesheet" href="styles/default.css">
 
     <!-- Website favicon. -->
     <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
