@@ -1,11 +1,14 @@
-
+```css
 /* Steven Sharman's Sneaky Snake - Used Cars */
 
-/* General page styling */
+/* Applies consistent sizing to all elements so padding and borders
+   do not unexpectedly increase the declared width of an element. */
 * {
     box-sizing: border-box;
 }
 
+/* Establishes the site's background, text color, and typography.
+   The body selector provides consistent styling across every page. */
 body {
     margin: 0;
     background-color: #F7F1E5;
@@ -14,6 +17,8 @@ body {
     line-height: 1.6;
 }
 
+/* Groups the main page areas under one maximum width.
+   This prevents content from becoming excessively wide on large screens. */
 header,
 main,
 footer {
@@ -21,7 +26,7 @@ footer {
     margin: 0 auto;
 }
 
-/* Header */
+/* Header styling separates the navigation area from the page content. */
 header {
     background-color: #FFFDF8;
     border-bottom: 2px solid #D8C8B8;
@@ -29,6 +34,8 @@ header {
     text-align: center;
 }
 
+/* Uses Georgia for headings to create a visual distinction
+   between headings and the regular page text. */
 h1,
 h2,
 h3 {
@@ -37,10 +44,13 @@ h3 {
     margin: 0;
 }
 
+/* Adds spacing between the site heading and navigation links. */
 nav {
     padding-top: 10px;
 }
 
+/* Gives navigation links and regular links a consistent site color
+   so visitors can easily identify clickable content. */
 nav a,
 a {
     color: #8F4325;
@@ -48,30 +58,34 @@ a {
     font-weight: bold;
 }
 
+/* Changes link appearance when visitors hover over a link,
+   providing a visual indication that the link is interactive. */
 nav a:hover,
 a:hover {
     color: #B65C32;
     text-decoration: underline;
 }
 
-/* Main content */
+/* Main content receives its own background and spacing.
+   The minimum height keeps short pages from appearing cramped. */
 main {
     padding: 25px;
     background-color: #FFFDF8;
     min-height: 600px;
 }
 
+/* Sections separate related page content into readable groups.
+   Padding, borders, and rounded corners distinguish each section. */
 section {
     margin: 25px 0;
     padding: 20px;
     border: 1px solid #D8C8B8;
     border-radius: 8px;
-
-    /* White provides a clean, readable background for each content section. */
     background-color: #FFFFFF;
 }
 
-/* Messages */
+/* The message class is used for PHP status and error messages.
+   Separate styling helps visitors distinguish feedback from regular text. */
 .message {
     padding: 12px;
     margin: 15px 0;
@@ -81,7 +95,8 @@ section {
     font-weight: bold;
 }
 
-/* General forms */
+/* General form layout keeps labels, inputs, and buttons organized
+   vertically unless a more specific form layout overrides it. */
 form {
     display: flex;
     flex-direction: column;
@@ -89,11 +104,15 @@ form {
     max-width: 100%;
 }
 
+/* Bold labels make it easier for visitors to identify
+   which information belongs in each form field. */
 label {
     font-weight: bold;
     margin-top: 8px;
 }
 
+/* Provides consistent sizing and appearance for form inputs.
+   The global box-sizing rule keeps padding inside the declared width. */
 input {
     width: 100%;
     padding: 10px;
@@ -101,16 +120,17 @@ input {
     border-radius: 5px;
     font-family: inherit;
     font-size: 1rem;
-
-    /* Includes padding and border inside the input's declared width. */
-    box-sizing: border-box;
 }
 
+/* Highlights the currently selected input so keyboard users
+   can identify which form field they are editing. */
 input:focus {
     outline: 2px solid #8F4325;
 }
 
-/* Vehicle form spreads fields across four columns. */
+/* CSS Grid is necessary here because vehicle information contains
+   many fields that need to be arranged into four organized columns.
+   A dedicated class prevents this layout from affecting other forms. */
 .vehicle-form-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -120,7 +140,8 @@ input:focus {
     margin: 20px 0;
 }
 
-/* Keeps each vehicle label and input together. */
+/* Each vehicle field needs its own container so its label and input
+   remain together when the grid rearranges on smaller screens. */
 .vehicle-field {
     display: flex;
     flex-direction: column;
@@ -128,44 +149,52 @@ input:focus {
     min-width: 0;
 }
 
-/* Makes vehicle inputs fill their grid columns. */
+/* Makes each vehicle input fill its assigned grid column
+   without extending beyond the available column width. */
 .vehicle-field input {
     width: 100%;
     max-width: 100%;
 }
 
-/* Styles the vehicle form submission button. */
-.vehicle-form > button {
+/* The vehicle-form class identifies the vehicle entry form.
+   Its buttons use their natural width instead of stretching
+   across the entire form grid. */
+.vehicle-form button {
     width: fit-content;
     max-width: 100%;
 }
 
-/* Buttons */
+/* Buttons share the site's rust color and consistent dimensions
+   so form actions are easy to recognize. */
 button {
     padding: 10px 16px;
     margin-top: 12px;
     border: none;
     border-radius: 5px;
     background-color: #8F4325;
-
-    /* White text contrasts with the dark rust button background. */
-    color: white;
-
+    color: #FFFFFF;
     font-size: 1rem;
     font-weight: bold;
     cursor: pointer;
 }
 
+/* Provides visual feedback when a visitor moves the pointer
+   over an interactive button. */
 button:hover {
     background-color: #B65C32;
 }
 
-/* Inventory table */
+/* The table-wrapper class is necessary because the inventory
+   contains many columns. Horizontal scrolling prevents the table
+   from breaking the page layout on narrow screens. */
 .table-wrapper {
     width: 100%;
     overflow-x: auto;
 }
 
+/* The Grid ID uniquely identifies the vehicle inventory table.
+   Using an ID allows the table to receive specific styling
+   without changing other tables on the website. */
 #Grid {
     width: 100%;
     border-collapse: collapse;
@@ -173,6 +202,8 @@ button:hover {
     font-size: 0.9rem;
 }
 
+/* Borders, padding, and alignment keep inventory information
+   organized and make individual records easier to read. */
 #Grid th,
 #Grid td {
     border: 1px solid #D8C8B8;
@@ -181,42 +212,55 @@ button:hover {
     white-space: nowrap;
 }
 
+/* Table headings use the site's rust color to distinguish
+   column names from the actual vehicle information. */
 #Grid th {
     background-color: #8F4325;
-
-    /* White text contrasts with the dark rust table headings. */
     color: #FFFFFF;
-
     font-family: Georgia, serif;
 }
 
-/* Alternating row colors make inventory records easier to read. */
+/* The odd class identifies alternating inventory rows.
+   Different backgrounds help visitors follow information
+   across wide tables without losing track of a record. */
 .odd td {
     background-color: #F7F1E5;
 }
 
+/* The even class provides the contrasting background
+   needed to maintain the alternating inventory row pattern. */
 .even td {
-    /* White distinguishes alternating inventory rows. */
     background-color: #FFFFFF;
 }
 
+/* Highlights an entire inventory record when the pointer
+   moves over it, making the selected row easier to follow. */
 #Grid tr:hover td {
     background-color: #EADCCB;
 }
 
-/* Keeps inventory deletion forms compact. */
+/* Inventory deletion forms must remain compact inside table cells.
+   Inline-flex keeps their controls together without creating
+   unnecessarily large form areas inside each inventory row. */
 #Grid form {
-    display: inline;
+    display: inline-flex;
+    flex-direction: row;
+    width: auto;
+    max-width: none;
+    gap: 4px;
+    margin: 0;
 }
 
-/* Makes inventory action buttons smaller. */
+/* Action buttons inside the inventory table are smaller
+   because they share limited space with vehicle information. */
 #Grid button {
     margin: 3px;
     padding: 6px 10px;
     font-size: 0.85rem;
 }
 
-/* Footer */
+/* Footer styling visually separates the bottom of the page
+   while keeping its colors consistent with the site header. */
 footer {
     background-color: #FFFDF8;
     border-top: 2px solid #D8C8B8;
@@ -224,11 +268,15 @@ footer {
     text-align: center;
 }
 
+/* Removes excessive paragraph spacing inside the footer
+   to keep its information grouped together. */
 footer p {
     margin: 5px;
 }
 
-/* Keeps the site logo visible and appropriately sized. */
+/* The site-logo class identifies the website logo image.
+   Fixed dimensions and object-fit prevent it from appearing
+   stretched while keeping it centered in the header. */
 .site-logo {
     width: 90px;
     height: 90px;
@@ -237,7 +285,9 @@ footer p {
     margin: 10px auto;
 }
 
-/* Styles the Chrysler 300C image. */
+/* The car-image class identifies the Chrysler vehicle image.
+   Maximum width keeps the image from overflowing its container
+   on smaller screens. */
 .car-image {
     width: 300px;
     max-width: 100%;
@@ -246,38 +296,52 @@ footer p {
     margin: 15px auto;
 }
 
-/* Medium screens use two vehicle form columns. */
+/* Medium screens use two columns instead of four because
+   the available horizontal space is smaller on tablets
+   and narrower laptop windows. */
 @media screen and (max-width: 1000px) {
     .vehicle-form-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-/* Responsive layout for phones. */
+/* Phone-specific adjustments prevent the layout from becoming
+   cramped and make vehicle form fields easier to use. */
 @media screen and (max-width: 600px) {
+
+    /* Adds a small outside margin so content does not touch
+       the edges of narrow phone screens. */
     body {
         padding: 8px;
     }
 
+    /* Reduces main content padding to preserve usable screen space. */
     main {
         padding: 12px;
     }
 
+    /* Reduces section padding so grouped content fits on phones. */
     section {
         padding: 12px;
     }
 
+    /* Allows navigation links to wrap onto separate lines
+       instead of overflowing the available screen width. */
     nav a {
         display: inline-block;
         margin: 5px;
     }
 
+    /* Slightly reduces inventory text size to improve
+       the table's usability on narrow screens. */
     #Grid {
         font-size: 0.8rem;
     }
 
-    /* Stacks vehicle fields into one column on phones. */
+    /* One column is necessary on phones because two or four
+       columns would make vehicle form fields too narrow. */
     .vehicle-form-grid {
         grid-template-columns: 1fr;
     }
 }
+```
