@@ -3,7 +3,6 @@
 require_once 'functions.php';
 require_once 'config_db.php';
 
-// Only logged-in users can add vacation spots.
 requireLogin();
 
 $error = '';
@@ -30,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Please complete all required fields.';
 
     } elseif (!validDateOrBlank($date)) {
-        $error = 'Please enter a valid visit date.';
+        $error = 'Please enter a valid date.';
 
     } elseif (
         $ratingInput !== '' &&
@@ -51,15 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $statement = $pdo->prepare(
                 'INSERT INTO vacation_spots
-                (
-                    user_id,
-                    spot_name,
-                    city,
-                    country,
-                    visit_date,
-                    rating,
-                    notes
-                )
+                (user_id, spot_name, city, country, visit_date, rating, notes)
                 VALUES (?, ?, ?, ?, ?, ?, ?)'
             );
 
@@ -80,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         } catch (PDOException $exception) {
             error_log($exception->getMessage());
-            $error = 'There was a database error while saving your vacation spot.';
+            $error = 'A database error occurred while saving your destination.';
         }
     }
 }
@@ -95,7 +86,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Vacation Spots | Add a Vacation Spot</title>
 
     <link rel="stylesheet" href="styles/default.css">
-
     <script src="https://lint.page/kit/4d0fe3.js"></script>
 </head>
 
@@ -115,9 +105,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <h2>Add a Vacation Spot</h2>
 
-    <p>
-        Save another destination to your personal vacation collection.
-    </p>
+    <p>Save another destination to your collection.</p>
 
     <?php if ($error !== ''): ?>
         <p class="error"><?= h($error) ?></p>
@@ -132,7 +120,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         >
 
         <label for="spot_name">Destination Name</label>
-
         <input
             type="text"
             id="spot_name"
@@ -143,7 +130,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         >
 
         <label for="city">City</label>
-
         <input
             type="text"
             id="city"
@@ -154,7 +140,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         >
 
         <label for="country">Country</label>
-
         <input
             type="text"
             id="country"
@@ -165,7 +150,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         >
 
         <label for="visit_date">Visit Date</label>
-
         <input
             type="date"
             id="visit_date"
@@ -174,7 +158,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         >
 
         <label for="rating">Rating</label>
-
         <select id="rating" name="rating">
             <option value="">No Rating</option>
 
@@ -192,7 +175,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </select>
 
         <label for="notes">Notes</label>
-
         <textarea
             id="notes"
             name="notes"
