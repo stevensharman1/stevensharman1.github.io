@@ -22,14 +22,18 @@ $flash = getFlash();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vacation Spots | My Dashboard</title>
+
+    <title>Vacation Spots | My Vacation Collection</title>
+
     <link rel="stylesheet" href="styles/default.css">
     <script src="https://lint.page/kit/4d0fe3.js"></script>
 </head>
+
 <body>
 
 <header>
     <h1>Vacation Spots</h1>
+
     <nav aria-label="Main navigation">
         <a href="index.php">Home</a>
         <a href="add_spot.php">Add a Spot</a>
@@ -42,11 +46,12 @@ $flash = getFlash();
     <h2>My Vacation Collection</h2>
 
     <p>
-        Welcome, <?= h($_SESSION['vacations_first_name']) ?>!
+        Welcome,
+        <?= h($_SESSION['vacations_first_name'] ?? 'Traveler') ?>!
         Here you can manage your saved destinations.
     </p>
 
-    <?php if ($flash): ?>
+    <?php if ($flash !== ''): ?>
         <p class="notice"><?= h($flash) ?></p>
     <?php endif; ?>
 
@@ -97,15 +102,24 @@ $flash = getFlash();
                         Edit
                     </a>
 
-                    <form method="post" action="delete_spot.php"
-                          class="inline-form"
-                          onsubmit="return confirm('Delete this vacation spot?');">
+                    <form
+                        method="post"
+                        action="delete_spot.php"
+                        class="inline-form"
+                        onsubmit="return confirm('Delete this vacation spot?');"
+                    >
 
-                        <input type="hidden" name="csrf_token"
-                               value="<?= h(csrfToken()) ?>">
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="<?= h(csrfToken()) ?>"
+                        >
 
-                        <input type="hidden" name="spot_id"
-                               value="<?= (int)$spot['spot_id'] ?>">
+                        <input
+                            type="hidden"
+                            name="spot_id"
+                            value="<?= (int)$spot['spot_id'] ?>"
+                        >
 
                         <button type="submit" class="danger-button">
                             Delete
@@ -129,6 +143,6 @@ $flash = getFlash();
 </footer>
 
 <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+
 </body>
 </html>
-
