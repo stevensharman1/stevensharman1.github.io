@@ -7,6 +7,12 @@ $error = '';
 $flash = getFlash();
 $username = '';
 
+// Already logged-in visitors can go directly to their dashboard.
+if (isLoggedIn()) {
+    header('Location: dashboard.php');
+    exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verifyCsrf();
 
@@ -28,29 +34,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $user &&
                 password_verify($password, $user['password_hash'])
             ) {
-                // Create a fresh session ID after successful login.
+                // Create a new session ID after successful authentication.
                 session_regenerate_id(true);
 
-                // Save the user's account information.
+                // Save the authenticated user's information.
                 $_SESSION['vacations_user_id'] = (int)$user['user_id'];
                 $_SESSION['vacations_username'] = $user['username'];
                 $_SESSION['vacations_first_name'] = $user['first_name'];
 
                 setFlash('Welcome back, ' . $user['first_name'] . '!');
 
-                // Save the session before redirecting.
+                // Save session information before redirecting.
                 session_write_close();
 
                 header('Location: dashboard.php');
                 exit;
 
             } else {
-                $error = 'Incorrect username or password. Please try again.';
+                $error = 'Incorrect username or password.';
             }
 
         } catch (PDOException $exception) {
             error_log($exception->getMessage());
-            $error = 'A database error occurred. Please try again later.';
+            $error = 'A database error occurred. Please try again.';
         }
     }
 }
@@ -65,7 +71,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Vacation Spots | Welcome Back</title>
 
     <link rel="stylesheet" href="styles/default.css">
-
     <script src="https://lint.page/kit/4d0fe3.js"></script>
 </head>
 
@@ -84,9 +89,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <h2>Welcome Back</h2>
 
-    <p>
-        Log in to view and manage your personal vacation collection.
-    </p>
+    <p>Log in to manage your vacation collection.</p>
 
     <?php if ($flash !== ''): ?>
         <p class="notice"><?= h($flash) ?></p>
@@ -105,7 +108,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         >
 
         <label for="username">Username</label>
-
         <input
             type="text"
             id="username"
@@ -116,7 +118,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         >
 
         <label for="password">Password</label>
-
         <input
             type="password"
             id="password"
