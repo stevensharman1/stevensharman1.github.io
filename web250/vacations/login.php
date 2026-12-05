@@ -28,19 +28,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $user &&
                 password_verify($password, $user['password_hash'])
             ) {
+                // Create a fresh session ID after successful login.
                 session_regenerate_id(true);
 
+                // Save the user's account information.
                 $_SESSION['vacations_user_id'] = (int)$user['user_id'];
                 $_SESSION['vacations_username'] = $user['username'];
                 $_SESSION['vacations_first_name'] = $user['first_name'];
 
                 setFlash('Welcome back, ' . $user['first_name'] . '!');
 
+                // Save the session before redirecting.
+                session_write_close();
+
                 header('Location: dashboard.php');
                 exit;
+
             } else {
                 $error = 'Incorrect username or password. Please try again.';
             }
+
         } catch (PDOException $exception) {
             error_log($exception->getMessage());
             $error = 'A database error occurred. Please try again later.';
@@ -98,6 +105,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         >
 
         <label for="username">Username</label>
+
         <input
             type="text"
             id="username"
@@ -108,6 +116,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         >
 
         <label for="password">Password</label>
+
         <input
             type="password"
             id="password"
@@ -136,8 +145,3 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 </body>
 </html>
-
-<script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
-</body>
-</html>
-
