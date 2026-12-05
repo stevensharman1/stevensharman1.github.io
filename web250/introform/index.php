@@ -325,19 +325,19 @@ $pageHeading = $showOutput ? 'Introduction' : 'Introduction Form';
 
     <!-- Provides the same navigation used by the other website pages. -->
     <nav>
-        <a href="../index.php">Home</a>
+        <a href="../index.php">Home</a> |
 
-        <a href="index.php">Introduction Form</a>
+        <a href="index.php">Introduction Form</a> |
 
-        <a href="../index.php?page=introduction">Introduction</a>
+        <a href="../index.php?page=introduction">Introduction</a> |
 
-        <a href="../index.php?page=contract">Contract</a>
+        <a href="../index.php?page=contract">Contract</a> |
 
-        <a href="../index.php?page=about">About</a>
+        <a href="../index.php?page=about">About</a> |
 
-        <a href="../joyofphp/home.php">Sam's Used Cars</a>
+        <a href="../joyofphp/home.php">Sam's Used Cars</a> |
 
-        <a href="../joyofphp/">Joy of PHP</a>
+        <a href="../joyofphp/">Joy of PHP</a> |
     </nav>
 
 </header>
