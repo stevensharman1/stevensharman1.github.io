@@ -1,8 +1,7 @@
 
 <?php
 /**
- * Steven Sharman's Sneaky Snake - WEB250 Login Page
- *
+ * Steven Sharman's Sneaky Snake - WEB250
  * M11 - Create a Login Page
  *
  * Demonstrates:
@@ -26,12 +25,11 @@ if (empty($_SESSION['login_csrf_token'])) {
     $_SESSION['login_csrf_token'] = bin2hex(random_bytes(32));
 }
 
-// Demonstration account.
-// This is for the class assignment, not a production authentication system.
+// Demonstration account for the assignment.
 $demoUsername = 'sneaky';
 $demoPassword = 'Snake2026!';
 
-// Generate a password hash and verify submitted passwords with password_verify().
+// Generate a password hash and verify submitted passwords.
 $demoPasswordHash = password_hash($demoPassword, PASSWORD_DEFAULT);
 
 $message = '';
@@ -231,9 +229,6 @@ $isLoggedIn = isset($_SESSION['login_username']);
 
     </style>
 
-    <!-- Accumulus HTML validator. -->
-    <script src="https://lint.page/kit/4d0fe3.js"></script>
-
 </head>
 
 <body>
@@ -301,9 +296,7 @@ $isLoggedIn = isset($_SESSION['login_username']);
                 <strong><?= loginClean($_SESSION['login_username']) ?></strong>.
             </p>
 
-            <p>
-                Your login session is active.
-            </p>
+            <p>Your login session is active.</p>
 
             <form method="post" action="index.php">
 
@@ -341,7 +334,6 @@ $isLoggedIn = isset($_SESSION['login_username']);
                         autocomplete="username"
                         required
                     >
-
                 </label>
 
                 <label for="password">
@@ -354,7 +346,6 @@ $isLoggedIn = isset($_SESSION['login_username']);
                         autocomplete="current-password"
                         required
                     >
-
                 </label>
 
                 <button type="submit" name="login" value="1">
@@ -397,13 +388,6 @@ $isLoggedIn = isset($_SESSION['login_username']);
 
 </footer>
 
-<!-- Runs the WEB250 standards checker after the page content. -->
-<script
-    src="https://divonbriesen.github.io/teaching/tools/standards-check.js"
-    defer
-></script>
-
 </body>
 
 </html>
-
