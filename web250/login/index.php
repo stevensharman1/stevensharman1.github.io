@@ -246,19 +246,19 @@ $isLoggedIn = isset($_SESSION['login_username']);
     <!-- Provides navigation to the other sections of the WEB250 website. -->
     <nav>
 
-        <a href="../index.php">Home</a>
+        <a href="../index.php">Home</a> |
 
-        <a href="../index.php?page=introduction">Introduction</a>
+        <a href="../index.php?page=introduction">Introduction</a> |
 
-        <a href="../introform/index.php">Introduction Form</a>
+        <a href="../introform/index.php">Introduction Form</a> |
 
-        <a href="../index.php?page=contract">Contract</a>
+        <a href="../index.php?page=contract">Contract</a> |
 
-        <a href="../index.php?page=about">About</a>
+        <a href="../index.php?page=about">About</a> |
 
-        <a href="../joyofphp/home.php">Sam's Used Cars</a>
+        <a href="../joyofphp/home.php">Sam's Used Cars</a> |
 
-        <a href="../joyofphp/">Joy of PHP</a>
+        <a href="../joyofphp/">Joy of PHP</a> |
 
         <a href="index.php">Login</a>
 
