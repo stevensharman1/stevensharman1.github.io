@@ -1,23 +1,22 @@
 
 <?php
 
-// Use one consistent session name throughout the Vacation Spots project.
-session_name('VACATIONSESSID');
+// Start one consistent session for the Vacation Spots application.
+if (session_status() === PHP_SESSION_NONE) {
 
-// Configure PHP sessions before starting the session.
-// The root cookie path allows the session to work across project pages.
-$isHttps = (
-    (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ||
-    (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
-);
+    session_name('VACATIONSESSID');
 
-if (session_status() !== PHP_SESSION_ACTIVE) {
+    $isHttps = (
+        (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ||
+        (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
+    );
+
     ini_set('session.use_only_cookies', '1');
     ini_set('session.use_strict_mode', '1');
 
     session_set_cookie_params([
         'lifetime' => 0,
-        'path' => '/',
+        'path' => '/web250/vacations/',
         'secure' => $isHttps,
         'httponly' => true,
         'samesite' => 'Lax'
@@ -53,13 +52,13 @@ function verifyCsrf(): void {
     }
 }
 
-// Check whether the visitor is logged in.
+// Check login status.
 function isLoggedIn(): bool {
     return isset($_SESSION['vacations_user_id'])
         && (int)$_SESSION['vacations_user_id'] > 0;
 }
 
-// Redirect visitors who are not logged in.
+// Require authentication.
 function requireLogin(): void {
     if (!isLoggedIn()) {
         header('Location: login.php');
@@ -67,17 +66,17 @@ function requireLogin(): void {
     }
 }
 
-// Get the current account ID.
+// Get current account ID.
 function currentUserId(): int {
     return (int)($_SESSION['vacations_user_id'] ?? 0);
 }
 
-// Store a temporary message.
+// Store temporary messages.
 function setFlash(string $message): void {
     $_SESSION['vacations_flash'] = $message;
 }
 
-// Retrieve and clear a temporary message.
+// Retrieve temporary messages.
 function getFlash(): string {
     $message = $_SESSION['vacations_flash'] ?? '';
     unset($_SESSION['vacations_flash']);
