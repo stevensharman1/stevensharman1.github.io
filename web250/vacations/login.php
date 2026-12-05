@@ -1,1 +1,102 @@
 
+<?php
+require_once 'functions.php';
+require_once 'config_db.php';
+
+$error = '';
+$flash = getFlash();
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verifyCsrf();
+
+    $username = trim($_POST['username'] ?? '');
+    $password = $_POST['password'] ?? '';
+
+    $statement = $pdo->prepare(
+        'SELECT * FROM vacation_users WHERE username = ?'
+    );
+
+    $statement->execute([$username]);
+    $user = $statement->fetch();
+
+    if ($user && password_verify($password, $user['password_hash'])) {
+
+        session_regenerate_id(true);
+
+        $_SESSION['vacations_user_id'] = (int)$user['user_id'];
+        $_SESSION['vacations_username'] = $user['username'];
+        $_SESSION['vacations_first_name'] = $user['first_name'];
+
+        setFlash('Welcome back, ' . $user['first_name'] . '!');
+
+        header('Location: dashboard.php');
+        exit;
+
+    } else {
+        $error = 'Incorrect username or password.';
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vacation Spots | Login</title>
+    <link rel="stylesheet" href="styles/default.css">
+    <script src="https://lint.page/kit/4d0fe3.js"></script>
+</head>
+<body>
+
+<header>
+    <h1>Vacation Spots</h1>
+    <nav aria-label="Main navigation">
+        <a href="index.php">Home</a>
+        <a href="register.php">Create Account</a>
+    </nav>
+</header>
+
+<main class="container narrow">
+
+    <h2>Welcome Back</h2>
+
+    <p>Log in to manage your vacation collection.</p>
+
+    <?php if ($flash): ?>
+        <p class="notice"><?= h($flash) ?></p>
+    <?php endif; ?>
+
+    <?php if ($error): ?>
+        <p class="error"><?= h($error) ?></p>
+    <?php endif; ?>
+
+    <form method="post" action="login.php" class="site-form">
+
+        <input type="hidden" name="csrf_token" value="<?= h(csrfToken()) ?>">
+
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username"
+               autocomplete="username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password"
+               autocomplete="current-password" required>
+
+        <button type="submit">Log In</button>
+
+    </form>
+
+    <p>Don't have an account? <a href="register.php">Register here.</a></p>
+
+</main>
+
+<footer>
+    <p>Designed by Sneaky Snake Productions</p>
+    <p>Steven Sharman &copy; 2026</p>
+</footer>
+
+<script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+</body>
+</html>
+
