@@ -69,10 +69,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Location: dashboard.php');
             exit;
 
-        } catch (PDOException $exception) {
-            error_log($exception->getMessage());
-            $error = 'A database error occurred while saving your destination.';
-        }
+       } catch (PDOException $exception) {
+    error_log('Vacation spot insert failed: ' . $exception->getMessage());
+
+    $error = 'Database error: ' . $exception->getMessage();
+}
     }
 }
 ?>
