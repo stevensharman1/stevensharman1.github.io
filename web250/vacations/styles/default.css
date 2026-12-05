@@ -1,1 +1,241 @@
 
+/* Vacation Spots - Coastal Beach Theme */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #EAF6F6;
+    color: #294B50;
+    font-family: "Nunito Sans", Arial, sans-serif;
+    line-height: 1.7;
+}
+
+/* Main site header */
+header {
+    background-color: #176B78;
+    color: #FFFFFF;
+    padding: 28px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 12px;
+    color: #FFFFFF;
+    font-family: Georgia, serif;
+    font-size: 2.3rem;
+    letter-spacing: 1px;
+}
+
+/* Navigation groups the primary site links */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+nav a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+nav a:hover,
+nav a:focus {
+    color: #F2D7A5;
+}
+
+/* Main content container */
+.container {
+    width: min(1100px, 92%);
+    margin: 35px auto;
+}
+
+.narrow {
+    max-width: 620px;
+}
+
+/* Introduction section */
+.intro {
+    background-color: #FFFFFF;
+    border-radius: 14px;
+    padding: 35px;
+    margin-bottom: 40px;
+    border-bottom: 5px solid #B9DFDF;
+    box-shadow: 0 4px 14px rgba(23, 107, 120, 0.08);
+}
+
+h2,
+h3 {
+    color: #176B78;
+    font-family: Georgia, serif;
+}
+
+h2 {
+    font-size: 1.8rem;
+}
+
+/* Vacation destination cards */
+.spot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 24px;
+}
+
+.spot-card {
+    background-color: #FFFFFF;
+    border-radius: 14px;
+    padding: 23px;
+    border: 1px solid #CDE5E4;
+    box-shadow: 0 4px 12px rgba(23, 107, 120, 0.08);
+    overflow-wrap: anywhere;
+    transition: transform 0.2s ease;
+}
+
+.spot-card:hover {
+    transform: translateY(-4px);
+}
+
+.spot-card h3 {
+    margin-top: 0;
+    font-size: 1.35rem;
+}
+
+.location {
+    color: #238C9B;
+    font-weight: 700;
+}
+
+.contributor {
+    border-top: 1px solid #D9EAEA;
+    padding-top: 12px;
+    font-size: 0.9rem;
+}
+
+/* Forms */
+.site-form {
+    display: grid;
+    gap: 12px;
+    background-color: #FFFFFF;
+    padding: 28px;
+    border-radius: 14px;
+    border: 1px solid #CDE5E4;
+    box-shadow: 0 4px 12px rgba(23, 107, 120, 0.08);
+}
+
+.site-form label {
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+.site-form input,
+.site-form select,
+.site-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #B9D5D5;
+    border-radius: 7px;
+    background-color: #FAFEFE;
+    color: #294B50;
+    font: inherit;
+}
+
+.site-form input:focus,
+.site-form select:focus,
+.site-form textarea:focus {
+    outline: 2px solid #238C9B;
+}
+
+/* Buttons */
+button,
+.button-link {
+    display: inline-block;
+    width: fit-content;
+    padding: 11px 21px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 7px;
+    background-color: #238C9B;
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.button-link:hover {
+    background-color: #F28C70;
+    color: #FFFFFF;
+}
+
+.danger-button {
+    background-color: #A94D43;
+}
+
+/* Messages */
+.notice,
+.error {
+    padding: 14px;
+    border-radius: 8px;
+}
+
+.notice {
+    background-color: #DDF1E5;
+    border: 1px solid #A6D1B4;
+}
+
+.error {
+    background-color: #FCE6E1;
+    border: 1px solid #E8B6A9;
+}
+
+/* Footer */
+footer {
+    margin-top: 55px;
+    padding: 28px 20px;
+    background-color: #124F5A;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+footer p {
+    margin: 5px;
+}
+
+/* Inline forms keep delete controls beside their content */
+.inline-form {
+    display: inline;
+}
+
+.text-link {
+    margin-left: 12px;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+    header {
+        padding: 22px 12px;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    nav {
+        gap: 12px 18px;
+    }
+
+    .container {
+        margin: 22px auto;
+    }
+
+    .intro,
+    .site-form {
+        padding: 20px;
+    }
+}
+
