@@ -212,6 +212,7 @@ function fieldValue($car, $field) {
 }
 ?>
 
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -221,14 +222,14 @@ function fieldValue($car, $field) {
 
     <title>Steven Sharman’s Sneaky Snake ✦ WEB250 ✦ Sam's Used Cars Inventory</title>
 
-    <!-- Loads the website's fonts. -->
+    <!-- Loads fonts used throughout the website. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
-    <!-- External stylesheet controls all page styling. -->
+    <!-- External stylesheet keeps presentation separate from page content. -->
     <link rel="stylesheet" href="styles/default.css">
 
     <!-- Website favicon. -->
@@ -241,12 +242,11 @@ function fieldValue($car, $field) {
 
 <body>
 
-    <!-- Header contains the website title, logo, and navigation. -->
     <header>
-
         <h1>Steven Sharman’s Sneaky Snake ✦ WEB250</h1>
 
-        <!-- The site-logo class controls the logo's size and placement. -->
+        <!-- This image displays the website logo. The site-logo class
+             provides consistent dimensions and centered placement. -->
         <img src="../images/favicon.svg"
             alt="Sneaky Snake logo"
             class="site-logo">
@@ -255,16 +255,16 @@ function fieldValue($car, $field) {
             <a href="index.php">Used Cars Home</a> |
             <a href="../index.php">WEB250 Home</a>
         </nav>
-
     </header>
 
     <main>
 
         <h2>Sam's Used Cars Inventory</h2>
 
-        <!-- Displays database operation messages. -->
         <?php if ($message !== ""): ?>
 
+            <!-- The message class provides consistent formatting for
+                 database feedback without repeating inline styles. -->
             <p class="message">
                 <?= htmlspecialchars($message, ENT_QUOTES, "UTF-8") ?>
             </p>
@@ -275,22 +275,29 @@ function fieldValue($car, $field) {
 
             <h3><?= $editCar ? "Edit Vehicle" : "Add a Vehicle" ?></h3>
 
-            <!-- Vehicle form allows users to add or update inventory. -->
+            <!-- The vehicle-form class identifies this form so its
+                 controls can be styled separately from other forms. -->
             <form method="post" action="index.php" class="vehicle-form">
 
-                <!-- Stores the original VIN when editing a vehicle. -->
+                <!-- Stores the original VIN to identify the record
+                     when an existing vehicle is updated. -->
                 <input type="hidden"
                     name="ORIGINAL_VIN"
                     value="<?= fieldValue($editCar ?? [], "VIN") ?>">
 
-                <!-- Displays the dealership vehicle image. -->
+                <!-- This image identifies the dealership inventory.
+                     The car-image class controls its dimensions. -->
                 <img src="images/Black%20Chrysler%20300C%20Vector%20Illustration.png"
                     alt="Black Chrysler 300C"
                     class="car-image">
 
-                <!-- Groups vehicle fields into a responsive grid. -->
+                <!-- This div is necessary to group all vehicle fields
+                     into one CSS Grid container for responsive columns.
+                     The vehicle-form-grid class controls that layout. -->
                 <div class="vehicle-form-grid">
 
+                    <!-- This div keeps the VIN label and input together
+                         so they remain aligned as one form field. -->
                     <div class="vehicle-field">
                         <label for="VIN">VIN:</label>
                         <input id="VIN" name="VIN" type="text"
@@ -298,6 +305,8 @@ function fieldValue($car, $field) {
                             value="<?= fieldValue($editCar ?? [], "VIN") ?>">
                     </div>
 
+                    <!-- This div groups the year label and input
+                         into one independently positioned grid field. -->
                     <div class="vehicle-field">
                         <label for="YEAR">Year:</label>
                         <input id="YEAR" name="YEAR" type="number"
@@ -305,24 +314,32 @@ function fieldValue($car, $field) {
                             value="<?= fieldValue($editCar ?? [], "YEAR") ?>">
                     </div>
 
+                    <!-- This div groups the make label and input
+                         to maintain consistent field alignment. -->
                     <div class="vehicle-field">
                         <label for="Make">Make:</label>
                         <input id="Make" name="Make" type="text" required
                             value="<?= fieldValue($editCar ?? [], "Make") ?>">
                     </div>
 
+                    <!-- This div groups the model label and input
+                         into one responsive grid field. -->
                     <div class="vehicle-field">
                         <label for="Model">Model:</label>
                         <input id="Model" name="Model" type="text" required
                             value="<?= fieldValue($editCar ?? [], "Model") ?>">
                     </div>
 
+                    <!-- This div groups the trim label and input
+                         to keep the vehicle form consistently organized. -->
                     <div class="vehicle-field">
                         <label for="TRIM">Trim:</label>
                         <input id="TRIM" name="TRIM" type="text"
                             value="<?= fieldValue($editCar ?? [], "TRIM") ?>">
                     </div>
 
+                    <!-- This div groups the mileage label and input
+                         so the field follows the same grid structure. -->
                     <div class="vehicle-field">
                         <label for="MILEAGE">Mileage:</label>
                         <input id="MILEAGE" name="MILEAGE" type="number"
@@ -330,18 +347,24 @@ function fieldValue($car, $field) {
                             value="<?= fieldValue($editCar ?? [], "MILEAGE") ?: "0" ?>">
                     </div>
 
+                    <!-- This div groups the exterior color label and input
+                         as one independently styled form field. -->
                     <div class="vehicle-field">
                         <label for="EXT_COLOR">Exterior Color:</label>
                         <input id="EXT_COLOR" name="EXT_COLOR" type="text"
                             value="<?= fieldValue($editCar ?? [], "EXT_COLOR") ?>">
                     </div>
 
+                    <!-- This div groups the interior color label and input
+                         to preserve consistent spacing and alignment. -->
                     <div class="vehicle-field">
                         <label for="INT_COLOR">Interior Color:</label>
                         <input id="INT_COLOR" name="INT_COLOR" type="text"
                             value="<?= fieldValue($editCar ?? [], "INT_COLOR") ?>">
                     </div>
 
+                    <!-- This div groups the asking price label and input
+                         into one responsive form field. -->
                     <div class="vehicle-field">
                         <label for="ASKING_PRICE">Asking Price:</label>
                         <input id="ASKING_PRICE" name="ASKING_PRICE"
@@ -349,6 +372,8 @@ function fieldValue($car, $field) {
                             value="<?= fieldValue($editCar ?? [], "ASKING_PRICE") ?>">
                     </div>
 
+                    <!-- This div groups the sale price label and input
+                         so both remain together in the grid. -->
                     <div class="vehicle-field">
                         <label for="SALE_PRICE">Sale Price:</label>
                         <input id="SALE_PRICE" name="SALE_PRICE"
@@ -356,6 +381,8 @@ function fieldValue($car, $field) {
                             value="<?= fieldValue($editCar ?? [], "SALE_PRICE") ?: "0" ?>">
                     </div>
 
+                    <!-- This div groups the purchase price label and input
+                         for consistent vehicle form organization. -->
                     <div class="vehicle-field">
                         <label for="PURCHASE_PRICE">Purchase Price:</label>
                         <input id="PURCHASE_PRICE" name="PURCHASE_PRICE"
@@ -363,6 +390,8 @@ function fieldValue($car, $field) {
                             value="<?= fieldValue($editCar ?? [], "PURCHASE_PRICE") ?: "0" ?>">
                     </div>
 
+                    <!-- This div groups the transmission label and input
+                         as one grid item. -->
                     <div class="vehicle-field">
                         <label for="TRANSMISSION">Transmission:</label>
                         <input id="TRANSMISSION" name="TRANSMISSION"
@@ -370,6 +399,8 @@ function fieldValue($car, $field) {
                             value="<?= fieldValue($editCar ?? [], "TRANSMISSION") ?>">
                     </div>
 
+                    <!-- This div groups the purchase date label and input
+                         so the date field aligns with other vehicle fields. -->
                     <div class="vehicle-field">
                         <label for="PURCHASE_DATE">Purchase Date:</label>
                         <input id="PURCHASE_DATE" name="PURCHASE_DATE"
@@ -377,6 +408,8 @@ function fieldValue($car, $field) {
                             value="<?= fieldValue($editCar ?? [], "PURCHASE_DATE") ?>">
                     </div>
 
+                    <!-- This div groups the sale date label and input
+                         into one responsive grid item. -->
                     <div class="vehicle-field">
                         <label for="SALE_DATE">Sale Date:</label>
                         <input id="SALE_DATE" name="SALE_DATE"
@@ -386,7 +419,6 @@ function fieldValue($car, $field) {
 
                 </div>
 
-                <!-- Button submits the vehicle form. -->
                 <button type="submit" name="save">
                     <?= $editCar ? "Update Vehicle" : "Add Vehicle" ?>
                 </button>
@@ -405,9 +437,13 @@ function fieldValue($car, $field) {
 
             <?php if ($result && $result->num_rows > 0): ?>
 
-                <!-- Allows horizontal scrolling on smaller screens. -->
+                <!-- This div is necessary because the inventory table has
+                     many columns. Its table-wrapper class allows horizontal
+                     scrolling without forcing the entire page to overflow. -->
                 <div class="table-wrapper">
 
+                    <!-- The Grid ID uniquely identifies this table so
+                         inventory-specific CSS does not affect other tables. -->
                     <table id="Grid">
 
                         <thead>
@@ -436,6 +472,8 @@ function fieldValue($car, $field) {
 
                             <?php while ($car = $result->fetch_assoc()): ?>
 
+                                <!-- Odd and even classes distinguish alternating
+                                     rows, making inventory records easier to read. -->
                                 <tr class="<?= $rowNumber++ % 2 === 0 ? "odd" : "even" ?>">
 
                                     <td><?= fieldValue($car, "VIN") ?></td>
@@ -446,22 +484,11 @@ function fieldValue($car, $field) {
                                     <td><?= fieldValue($car, "EXT_COLOR") ?></td>
                                     <td><?= fieldValue($car, "INT_COLOR") ?></td>
 
-                                    <td>
-                                        $<?= number_format((float)$car["ASKING_PRICE"], 2) ?>
-                                    </td>
+                                    <td>$<?= number_format((float)$car["ASKING_PRICE"], 2) ?></td>
+                                    <td>$<?= number_format((float)$car["SALE_PRICE"], 2) ?></td>
+                                    <td>$<?= number_format((float)$car["PURCHASE_PRICE"], 2) ?></td>
 
-                                    <td>
-                                        $<?= number_format((float)$car["SALE_PRICE"], 2) ?>
-                                    </td>
-
-                                    <td>
-                                        $<?= number_format((float)$car["PURCHASE_PRICE"], 2) ?>
-                                    </td>
-
-                                    <td>
-                                        <?= number_format((int)$car["MILEAGE"]) ?>
-                                    </td>
-
+                                    <td><?= number_format((int)$car["MILEAGE"]) ?></td>
                                     <td><?= fieldValue($car, "TRANSMISSION") ?></td>
                                     <td><?= fieldValue($car, "PURCHASE_DATE") ?></td>
                                     <td><?= fieldValue($car, "SALE_DATE") ?></td>
@@ -472,7 +499,8 @@ function fieldValue($car, $field) {
                                             Edit
                                         </a>
 
-                                        <!-- Separate form submits a vehicle deletion. -->
+                                        <!-- This form submits a deletion request for
+                                             the specific vehicle identified by VIN. -->
                                         <form method="post"
                                             action="index.php"
                                             onsubmit="return confirm('Delete this vehicle?');">
@@ -512,21 +540,15 @@ function fieldValue($car, $field) {
     <footer>
 
         <p><em>"Slow and steady in quality, fast in learning."</em></p>
-
         <p>Page built by Steven Sharman's Sneaky Snake.</p>
-
         <p>WEB250 Web Development</p>
 
         <p>
             <a href="https://validator.w3.org/check?uri=referer"
-                target="_blank" rel="noopener">
-                HTML Validator
-            </a>
+                target="_blank" rel="noopener">HTML Validator</a>
             |
             <a href="https://jigsaw.w3.org/css-validator/check/referer"
-                target="_blank" rel="noopener">
-                CSS Validator
-            </a>
+                target="_blank" rel="noopener">CSS Validator</a>
         </p>
 
     </footer>
@@ -539,10 +561,11 @@ function fieldValue($car, $field) {
 </html>
 
 <?php
-// Release database resources.
+// Release database resources after displaying the inventory.
 if ($result) {
     $result->free();
 }
 
 $mysqli->close();
 ?>
+
