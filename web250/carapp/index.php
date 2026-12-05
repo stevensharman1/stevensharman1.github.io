@@ -220,7 +220,7 @@ function fieldValue($car, $field) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Steven Sharman’s Sneaky Snake ✦ WEB250 ✦ Sam's Used Cars Inventory</title>
+    <title>Steven Sharman’s Sneaky Snake ✦ WEB250 ✦ Sneaky Snake's Used Cars</title>
 
     <!-- Loads fonts used throughout the website. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -259,7 +259,7 @@ function fieldValue($car, $field) {
 
     <main>
 
-        <h2>Sam's Used Cars Inventory</h2>
+        <h2>Sneaky Snake's Used Cars Inventory</h2>
 
         <?php if ($message !== ""): ?>
 
