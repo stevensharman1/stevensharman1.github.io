@@ -1,10 +1,10 @@
 
 <?php
 
-// Start one consistent session for the Vacation Spots application.
-if (session_status() === PHP_SESSION_NONE) {
+// Use one consistent session name throughout the application.
+session_name('VACATIONSESSID');
 
-    session_name('VACATIONSESSID');
+if (session_status() === PHP_SESSION_NONE) {
 
     $isHttps = (
         (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ||
@@ -14,9 +14,10 @@ if (session_status() === PHP_SESSION_NONE) {
     ini_set('session.use_only_cookies', '1');
     ini_set('session.use_strict_mode', '1');
 
+    // Use the original root cookie path consistently.
     session_set_cookie_params([
         'lifetime' => 0,
-        'path' => '/web250/vacations/',
+        'path' => '/',
         'secure' => $isHttps,
         'httponly' => true,
         'samesite' => 'Lax'
@@ -80,7 +81,6 @@ function setFlash(string $message): void {
 function getFlash(): string {
     $message = $_SESSION['vacations_flash'] ?? '';
     unset($_SESSION['vacations_flash']);
-
     return $message;
 }
 
