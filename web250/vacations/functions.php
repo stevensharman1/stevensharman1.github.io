@@ -1,8 +1,28 @@
 
 <?php
 
-// Start the session before accessing account information.
+// Use one consistent session name throughout the Vacation Spots project.
+session_name('VACATIONSESSID');
+
+// Configure PHP sessions before starting the session.
+// The root cookie path allows the session to work across project pages.
+$isHttps = (
+    (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ||
+    (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
+);
+
 if (session_status() !== PHP_SESSION_ACTIVE) {
+    ini_set('session.use_only_cookies', '1');
+    ini_set('session.use_strict_mode', '1');
+
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => '/',
+        'secure' => $isHttps,
+        'httponly' => true,
+        'samesite' => 'Lax'
+    ]);
+
     session_start();
 }
 
@@ -11,7 +31,7 @@ function h($value): string {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
 
-// Create or retrieve the form security token.
+// Create or retrieve a security token.
 function csrfToken(): string {
     if (empty($_SESSION['vacations_csrf'])) {
         $_SESSION['vacations_csrf'] = bin2hex(random_bytes(32));
@@ -33,7 +53,7 @@ function verifyCsrf(): void {
     }
 }
 
-// Check whether a user is logged in.
+// Check whether the visitor is logged in.
 function isLoggedIn(): bool {
     return isset($_SESSION['vacations_user_id'])
         && (int)$_SESSION['vacations_user_id'] > 0;
@@ -47,7 +67,7 @@ function requireLogin(): void {
     }
 }
 
-// Get the current user's database ID.
+// Get the current account ID.
 function currentUserId(): int {
     return (int)($_SESSION['vacations_user_id'] ?? 0);
 }
