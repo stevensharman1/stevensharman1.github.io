@@ -61,15 +61,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 header('Location: login.php');
                 exit;
             }
-        } catch (PDOException $exception) {
-            error_log($exception->getMessage());
+       } catch (PDOException $exception) {
+    error_log($exception->getMessage());
 
-            if ($exception->getCode() === '23000') {
-                $error = 'That username is already in use. Please choose another.';
-            } else {
-                $error = 'A database error occurred while creating your account.';
-            }
-        }
+    $error = 'Database error: ' . $exception->getMessage();
+}
     }
 }
 ?>
