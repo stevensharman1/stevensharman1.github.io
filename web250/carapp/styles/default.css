@@ -1,12 +1,12 @@
 
 /* Steven Sharman's Sneaky Snake - Used Cars */
 
-/* Applies consistent sizing to all elements. */
+/* Applies consistent sizing to all page elements. */
 * {
     box-sizing: border-box;
 }
 
-/* Establishes the overall page appearance and readable typography. */
+/* Establishes the overall page appearance and typography. */
 body {
     margin: 0;
     background-color: #F7F1E5;
@@ -15,7 +15,7 @@ body {
     line-height: 1.6;
 }
 
-/* Limits the width of the main page areas to improve readability. */
+/* Limits page width to keep content readable on large screens. */
 header,
 main,
 footer {
@@ -31,7 +31,7 @@ header {
     text-align: center;
 }
 
-/* Uses a consistent heading font and color throughout the site. */
+/* Gives headings a consistent font and color. */
 h1,
 h2,
 h3 {
@@ -40,12 +40,12 @@ h3 {
     margin: 0;
 }
 
-/* Creates space between the site heading and navigation links. */
+/* Adds spacing above the navigation links. */
 nav {
     padding-top: 10px;
 }
 
-/* Gives all website links a consistent appearance. */
+/* Keeps website links consistent throughout the site. */
 nav a,
 a {
     color: #8F4325;
@@ -53,7 +53,7 @@ a {
     font-weight: bold;
 }
 
-/* Changes link colors when visitors move their pointer over them. */
+/* Provides visual feedback when visitors hover over links. */
 nav a:hover,
 a:hover {
     color: #B65C32;
@@ -67,8 +67,7 @@ main {
     min-height: 600px;
 }
 
-/* Sections group related information into visually separate areas.
-   Padding and borders make each content group easier to identify. */
+/* Sections group related information into separate readable areas. */
 section {
     margin: 25px 0;
     padding: 20px;
@@ -77,7 +76,7 @@ section {
     background-color: #FFFFFF;
 }
 
-/* Separates PHP status messages from ordinary page content. */
+/* Separates PHP status and error messages from regular content. */
 .message {
     padding: 12px;
     margin: 15px 0;
@@ -87,13 +86,17 @@ section {
     font-weight: bold;
 }
 
-/* Uses a vertical layout for general forms so labels and inputs
-   remain organized and easy to follow. */
+/* Arranges general form elements vertically for easier use. */
 form {
     display: flex;
     flex-direction: column;
-    gap: 8px;
     max-width: 100%;
+}
+
+/* Adds spacing between form elements without using gap shorthand. */
+form label,
+form input {
+    margin-bottom: 8px;
 }
 
 /* Makes form labels easier to identify. */
@@ -112,24 +115,24 @@ input {
     font-size: 1rem;
 }
 
-/* Identifies the currently selected input for keyboard users. */
+/* Highlights the selected input for keyboard users. */
 input:focus {
     outline: 2px solid #8F4325;
 }
 
-/* The vehicle form contains many fields, so CSS Grid arranges them
-   into four columns instead of one long vertical list. */
+/* CSS Grid organizes the many vehicle fields into four columns.
+   Separate row and column spacing avoids the gap shorthand. */
 .vehicle-form-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px 20px;
+    row-gap: 12px;
+    column-gap: 20px;
     width: 100%;
     max-width: 1100px;
     margin: 20px 0;
 }
 
-/* Groups each vehicle label and input together inside its grid cell.
-   Flexbox maintains the vertical relationship between these elements. */
+/* Groups each vehicle label and input inside its grid cell. */
 .vehicle-field {
     display: flex;
     flex-direction: column;
@@ -137,18 +140,18 @@ input:focus {
     width: 100%;
 }
 
-/* Prevents vehicle inputs from extending outside their grid columns. */
+/* Keeps vehicle inputs within their assigned grid columns. */
 .vehicle-field input {
     width: 100%;
     max-width: 100%;
 }
 
-/* Makes the vehicle submission button span all grid columns. */
+/* Makes the vehicle form button span the complete grid width. */
 .vehicle-form-grid button {
     grid-column: 1 / -1;
 }
 
-/* Styles buttons consistently across the website. */
+/* Styles buttons consistently throughout the website. */
 button {
     padding: 10px 16px;
     margin-top: 12px;
@@ -161,20 +164,19 @@ button {
     cursor: pointer;
 }
 
-/* Provides visual feedback when a button is hovered over. */
+/* Changes button color when visitors hover over it. */
 button:hover {
     background-color: #B65C32;
 }
 
-/* The wrapper allows the wide inventory table to scroll horizontally
-   instead of forcing the entire webpage beyond the screen width. */
+/* Allows the wide inventory table to scroll horizontally
+   instead of overflowing the webpage on smaller screens. */
 .table-wrapper {
     width: 100%;
     overflow-x: auto;
 }
 
-/* The Grid ID uniquely identifies the inventory table so its columns
-   and rows can be styled without affecting other tables. */
+/* The Grid ID uniquely identifies the vehicle inventory table. */
 #Grid {
     width: 100%;
     border-collapse: collapse;
@@ -182,7 +184,7 @@ button:hover {
     font-size: 0.9rem;
 }
 
-/* Adds borders and spacing to inventory cells for easier reading. */
+/* Adds borders and spacing to inventory table cells. */
 #Grid th,
 #Grid td {
     border: 1px solid #D8C8B8;
@@ -191,14 +193,14 @@ button:hover {
     white-space: nowrap;
 }
 
-/* Distinguishes column headings from vehicle records. */
+/* Distinguishes inventory column headings from vehicle records. */
 #Grid th {
     background-color: #8F4325;
     color: #FFFFFF;
     font-family: Georgia, serif;
 }
 
-/* Alternating row colors help visitors follow individual records. */
+/* Alternating row colors help visitors follow inventory records. */
 .odd td {
     background-color: #F7F1E5;
 }
@@ -208,22 +210,21 @@ button:hover {
     background-color: #FFFFFF;
 }
 
-/* Highlights the inventory record currently under the pointer. */
+/* Highlights an inventory record when the pointer moves over it. */
 #Grid tr:hover td {
     background-color: #EADCCB;
 }
 
-/* Keeps inventory action forms compact inside individual table cells. */
+/* Keeps inventory action forms compact inside table cells. */
 #Grid form {
     display: inline-flex;
     flex-direction: row;
     width: auto;
     max-width: none;
-    gap: 4px;
     margin: 0;
 }
 
-/* Reduces button sizes because inventory action cells have limited space. */
+/* Reduces action button sizes to fit inside inventory table cells. */
 #Grid button {
     margin: 3px;
     padding: 6px 10px;
@@ -238,13 +239,12 @@ footer {
     text-align: center;
 }
 
-/* Keeps footer paragraphs grouped without excessive spacing. */
+/* Keeps footer paragraphs grouped together. */
 footer p {
     margin: 5px;
 }
 
-/* The logo class controls image dimensions and alignment so the
-   website logo remains centered without becoming distorted. */
+/* Keeps the site logo centered without distorting its proportions. */
 .site-logo {
     width: 90px;
     height: 90px;
@@ -253,8 +253,7 @@ footer p {
     margin: 10px auto;
 }
 
-/* The car image class limits the vehicle image size while allowing
-   it to shrink when the available screen width becomes smaller. */
+/* Keeps the Chrysler image responsive and centered. */
 .car-image {
     width: 300px;
     max-width: 100%;
@@ -263,43 +262,43 @@ footer p {
     margin: 15px auto;
 }
 
-/* Reduces the vehicle form to two columns on medium-sized screens. */
+/* Uses two vehicle form columns on medium-sized screens. */
 @media screen and (max-width: 1000px) {
     .vehicle-form-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-/* Adjusts spacing and form layout for smaller phone screens. */
+/* Adjusts the page layout for phones and narrow screens. */
 @media screen and (max-width: 600px) {
 
-    /* Prevents page content from touching the edges of the screen. */
+    /* Keeps content away from the edges of phone screens. */
     body {
         padding: 8px;
     }
 
-    /* Reduces spacing to preserve usable screen space. */
+    /* Reduces content spacing on smaller displays. */
     main {
         padding: 12px;
     }
 
-    /* Makes sections fit comfortably on smaller displays. */
+    /* Reduces section spacing on smaller displays. */
     section {
         padding: 12px;
     }
 
-    /* Allows navigation links to wrap instead of overflowing. */
+    /* Allows navigation links to wrap onto additional lines. */
     nav a {
         display: inline-block;
         margin: 5px;
     }
 
-    /* Slightly reduces table text size on phones. */
+    /* Reduces inventory text size for narrow screens. */
     #Grid {
         font-size: 0.8rem;
     }
 
-    /* Uses one column so vehicle fields remain readable on phones. */
+    /* Uses one vehicle form column on phones for readability. */
     .vehicle-form-grid {
         grid-template-columns: 1fr;
     }
