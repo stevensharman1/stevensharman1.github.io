@@ -114,18 +114,18 @@ input:focus {
 .vehicle-form-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px 20px;
+    gap: 18px 20px;
     width: 100%;
-    max-width: none;
-    margin: 0;
+    max-width: 1100px;
+    margin: 20px 0;
 }
 
 /* Keeps each vehicle label and input together. */
 .vehicle-field {
     display: flex;
     flex-direction: column;
+    gap: 6px;
     min-width: 0;
-    width: 100%;
 }
 
 /* Makes vehicle inputs fill their grid columns. */
@@ -134,9 +134,10 @@ input:focus {
     max-width: 100%;
 }
 
-/* Makes vehicle form buttons span the entire row. */
-.vehicle-form-grid button {
-    grid-column: 1 / -1;
+/* Styles the vehicle form submission button. */
+.vehicle-form > button {
+    width: fit-content;
+    max-width: 100%;
 }
 
 /* Buttons */
@@ -203,10 +204,12 @@ button:hover {
     background-color: #EADCCB;
 }
 
+/* Keeps inventory deletion forms compact. */
 #Grid form {
     display: inline;
 }
 
+/* Makes inventory action buttons smaller. */
 #Grid button {
     margin: 3px;
     padding: 6px 10px;
