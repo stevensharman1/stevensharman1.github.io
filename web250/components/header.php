@@ -20,7 +20,8 @@
     <a href="carapp2/index.php">Car AppB</a> |
     <a href="fizzbuzz/index.php">FizzBuzz</a> |
     <a href="introform/index.php">Intro Form</a> |
-    <a href="login/index.php">Login Form</a>
+    <a href="login/index.php">Login Form</a> |
+    <a href="projectidea/index.php">Final Project</a>
     
 </nav>
 </header>
