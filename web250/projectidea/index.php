@@ -12,6 +12,7 @@
 
     <!-- Main WEB250 stylesheet -->
     <link rel="stylesheet" href="/web250/styles/default.css">
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 
     <!-- Acumulus validator -->
     <script src="https://lint.page/kit/4d0fe3.js"></script>
