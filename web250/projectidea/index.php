@@ -3,6 +3,7 @@
 // Use the shared WEB250 header and navigation.
 include '../components/header.php';
 ?>
+<link rel="stylesheet" href="/web250/styles/default.css">
 
 <main class="container">
 
