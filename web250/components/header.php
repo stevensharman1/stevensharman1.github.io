@@ -10,19 +10,18 @@
          class="site-logo">
 
    <nav>
-    <a href="index.php">Home</a> |
-    <a href="index.php?page=introduction">Introduction</a> |
-    <a href="index.php?page=contract">Contract</a> |
-    <a href="index.php?page=about">About</a> |
-    <a href="joyofphp/home.php">Sam's Used Cars</a> |
-    <a href="joyofphp/">Joy of PHP</a> |
-    <a href="carapp/index.php">Car AppA</a> |
-    <a href="carapp2/index.php">Car AppB</a> |
-    <a href="fizzbuzz/index.php">FizzBuzz</a> |
-    <a href="introform/index.php">Intro Form</a> |
-    <a href="login/index.php">Login Form</a> |
-    <a href="projectidea/index.php">Final Project</a>
-    
+    <a href="/web250/index.php">Home</a> |
+    <a href="/web250/index.php?page=introduction">Introduction</a> |
+    <a href="/web250/index.php?page=contract">Contract</a> |
+    <a href="/web250/index.php?page=about">About</a> |
+    <a href="/web250/joyofphp/home.php">Sam's Used Cars</a> |
+    <a href="/web250/joyofphp/">Joy of PHP</a> |
+    <a href="/web250/carapp/index.php">Car AppA</a> |
+    <a href="/web250/carapp2/index.php">Car AppB</a> |
+    <a href="/web250/fizzbuzz/index.php">FizzBuzz</a> |
+    <a href="/web250/introform/index.php">Intro Form</a> |
+    <a href="/web250/login/index.php">Login Form</a> |
+    <a href="/web250/projectidea/index.php">Final Project</a>
 </nav>
 </header>
 
