@@ -1,7 +1,7 @@
 
 <?php
-// Reuse the shared WEB250 site header and navigation.
-include_once __DIR__ . '/../components/header.php';
+// Use the shared WEB250 header and navigation.
+include '../components/header.php';
 ?>
 
 <main class="container">
@@ -15,7 +15,8 @@ include_once __DIR__ . '/../components/header.php';
             My project is called Vacation Spots. It is a website
             where users can create accounts and build their own
             collections of vacation destinations. Users can save
-            places they have visited or want to visit in the future.
+            places they have visited or would like to visit in
+            the future.
         </p>
     </section>
 
@@ -37,13 +38,13 @@ include_once __DIR__ . '/../components/header.php';
 
             <li>
                 <strong>Create:</strong>
-                Users can add vacation destinations with a name,
-                city, country, visit date, rating, and notes.
+                Users can add destinations with a name, city,
+                country, visit date, rating, and personal notes.
             </li>
 
             <li>
                 <strong>Read:</strong>
-                Users can view their saved destinations.
+                Users can view their saved vacation destinations.
             </li>
 
             <li>
@@ -58,8 +59,8 @@ include_once __DIR__ . '/../components/header.php';
 
             <li>
                 <strong>Security:</strong>
-                Passwords are securely hashed. Users must be logged
-                in to manage their destinations.
+                Passwords are securely hashed. Users must be
+                authenticated to manage their destinations.
             </li>
         </ul>
     </section>
@@ -79,8 +80,8 @@ include_once __DIR__ . '/../components/header.php';
             <li>
                 <strong>vacation_spots:</strong>
                 Stores destination names, cities, countries,
-                visit dates, ratings, notes, and the user ID
-                associated with each destination.
+                visit dates, ratings, notes, and associated
+                user IDs.
             </li>
         </ul>
     </section>
@@ -107,7 +108,7 @@ include_once __DIR__ . '/../components/header.php';
         <ul>
             <li>Registration: Open to everyone.</li>
             <li>Login: Requires a registered account.</li>
-            <li>Testing: Add, edit, and delete vacation destinations.</li>
+            <li>Testing: Add, edit, and delete destinations.</li>
         </ul>
     </section>
 
@@ -124,6 +125,6 @@ include_once __DIR__ . '/../components/header.php';
 </main>
 
 <?php
-// Reuse the shared WEB250 site footer.
-include_once __DIR__ . '/../components/footer.php';
+// Use the shared WEB250 footer.
+include '../components/footer.php';
 ?>
