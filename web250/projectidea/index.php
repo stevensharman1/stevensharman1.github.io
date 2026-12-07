@@ -4,7 +4,8 @@
 include '../components/header.php';
 ?>
 <link rel="stylesheet" href="/web250/styles/default.css">
-
+ <!-- Accumulus -->
+    <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
 <main class="container">
 
     <h2>Project Idea: Vacation Spots</h2>
