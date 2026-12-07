@@ -1,132 +1,87 @@
 
 <?php
-// Use the shared WEB250 header and navigation.
-include '../components/header.php';
+// Project Idea page for WEB250.
 ?>
-<link rel="stylesheet" href="/web250/styles/default.css">
- <!-- Accumulus -->
-    <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Steven Sharman’s Sneaky Snake ✦ WEB250 ✦ Project Idea</title>
+
+    <!-- Main WEB250 stylesheet -->
+    <link rel="stylesheet" href="/web250/styles/default.css">
+
+    <!-- Acumulus validator -->
+    <script src="https://lint.page/kit/4d0fe3.js"></script>
+</head>
+
+<body>
+
+<?php include '../components/header.php'; ?>
+
 <main class="container">
 
-    <h2>Project Idea: Vacation Spots</h2>
+    <!-- Keep your existing Project Idea content here. -->
 
-    <section>
-        <h3>Project Overview</h3>
+    <h2>Project Idea</h2>
 
-        <p>
-            My project is called Vacation Spots. It is a website
-            where users can create accounts and build their own
-            collections of vacation destinations. Users can save
-            places they have visited or would like to visit in
-            the future.
-        </p>
-    </section>
+    <h3>Vacation Spots Collection</h3>
 
-    <section>
-        <h3>General Features</h3>
+    <p>
+        This project will allow users to create accounts and maintain
+        a personal collection of vacation destinations they would like
+        to visit or have already visited.
+    </p>
 
-        <ul>
-            <li>
-                <strong>User Registration:</strong>
-                Anyone can create an account using their first name,
-                last name, username, and password.
-            </li>
+    <h3>General Features</h3>
 
-            <li>
-                <strong>User Login:</strong>
-                Registered users can log in to access their
-                personal vacation collection.
-            </li>
+    <ul>
+        <li>Visitors can register for a new account.</li>
+        <li>Registered users can log in and log out.</li>
+        <li>Users can add vacation destinations to their collection.</li>
+        <li>Users can view their saved vacation destinations.</li>
+        <li>Users can edit destination information.</li>
+        <li>Users can delete destinations from their collection.</li>
+        <li>Each user can manage only their own vacation destinations.</li>
+    </ul>
 
-            <li>
-                <strong>Create:</strong>
-                Users can add destinations with a name, city,
-                country, visit date, rating, and personal notes.
-            </li>
+    <h3>Database Structure</h3>
 
-            <li>
-                <strong>Read:</strong>
-                Users can view their saved vacation destinations.
-            </li>
+    <p>
+        The project will use a user table containing user IDs,
+        usernames, and securely hashed passwords. A second table
+        will store vacation destinations associated with each user.
+    </p>
 
-            <li>
-                <strong>Update:</strong>
-                Users can edit destinations in their own collection.
-            </li>
+    <h3>Access and Permissions</h3>
 
-            <li>
-                <strong>Delete:</strong>
-                Users can remove destinations from their collection.
-            </li>
+    <p>
+        Anyone can create an account. Visitors who are not logged in
+        cannot modify vacation collections. Logged-in users can perform
+        CRUD operations on their own saved destinations.
+    </p>
 
-            <li>
-                <strong>Security:</strong>
-                Passwords are securely hashed. Users must be
-                authenticated to manage their destinations.
-            </li>
-        </ul>
-    </section>
+    <h3>Project Link</h3>
 
-    <section>
-        <h3>Database Structure</h3>
+    <p>
+        <a href="../vacations/index.php">Open the Vacation Spots Project</a>
+    </p>
 
-        <p>The project uses two database tables:</p>
+    <h3>Testing Information</h3>
 
-        <ul>
-            <li>
-                <strong>vacation_users:</strong>
-                Stores user IDs, usernames, password hashes,
-                first names, and last names.
-            </li>
-
-            <li>
-                <strong>vacation_spots:</strong>
-                Stores destination names, cities, countries,
-                visit dates, ratings, notes, and associated
-                user IDs.
-            </li>
-        </ul>
-    </section>
-
-    <section>
-        <h3>User Permissions</h3>
-
-        <p>
-            Anyone can register for an account. Authenticated
-            users can create, view, edit, and delete their own
-            vacation destinations. Users cannot modify or
-            delete destinations belonging to other accounts.
-        </p>
-    </section>
-
-    <section>
-        <h3>Testing Information</h3>
-
-        <p>
-            There are no preset testing accounts. The instructor
-            can create an account through the registration page.
-        </p>
-
-        <ul>
-            <li>Registration: Open to everyone.</li>
-            <li>Login: Requires a registered account.</li>
-            <li>Testing: Add, edit, and delete destinations.</li>
-        </ul>
-    </section>
-
-    <section>
-        <h3>Project Starting Page</h3>
-
-        <p>
-            <a href="../vacations/index.php">
-                Visit the Vacation Spots Project
-            </a>
-        </p>
-    </section>
+    <p>
+        The instructor can create an account using the registration
+        feature. No preset login credentials are required.
+    </p>
 
 </main>
 
-<?php
-// Use the shared WEB250 footer.
-include '../components/footer.php';
-?>
+<?php include '../components/footer.php'; ?>
+
+<!-- Vicunadator standards validator -->
+<script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+
+</body>
+</html>
