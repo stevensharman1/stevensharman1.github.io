@@ -19,9 +19,9 @@
     <h1>Steven Sharman’s Sneaky Snake ✦ WEB250</h1>
 
     <nav aria-label="Main navigation">
-        <a href="../index.php">WEB250 Home</a>
-        <a href="../index.php?page=introduction">Introduction</a>
-        <a href="../index.php?page=contract">Contract</a>
+        <a href="../index.php">Home</a> |
+        <a href="../index.php?page=introduction">Introduction</a> |
+        <a href="../index.php?page=contract">Contract</a> |
         <a href="../index.php?page=about">About</a>
     </nav>
 </header>
