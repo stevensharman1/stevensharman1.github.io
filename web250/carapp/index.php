@@ -240,7 +240,7 @@ function fieldValue($car, $field) {
         crossorigin="anonymous"></script>
 </head>
 
-<body>
+<body class="used-cars-page">
 
     <header>
         <h1>Steven Sharman’s Sneaky Snake ✦ WEB250</h1>
