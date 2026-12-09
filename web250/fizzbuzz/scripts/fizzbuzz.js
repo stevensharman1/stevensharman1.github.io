@@ -1,3 +1,4 @@
+
 function generateFizzBuzz(event) {
 
     event.preventDefault();
@@ -49,7 +50,7 @@ function generateFizzBuzz(event) {
     fullName += " " + lastName;
 
     let html =
-        `<p class="welcome-message">Welcome, ${fullName}!</p><ol>`;
+        `<p class="welcome-message">Welcome, ${fullName}!</p><ul style="list-style-type: none; padding-left: 0;">`;
 
     for (let i = 1; i <= count; i++) {
 
@@ -60,21 +61,21 @@ function generateFizzBuzz(event) {
         }
 
         if (i % divisor2 === 0) {
-            result += word2;
+            result += (result !== "" ? " " : "") + word2;
         }
 
         if (i % divisor3 === 0) {
-            result += word3;
+            result += (result !== "" ? " " : "") + word3;
         }
 
         if (result === "") {
-            result = defaultWord;
+            result = defaultWord + " " + i;
         }
 
-        html += `<li>${i}. ${result}</li>`;
+        html += `<li>${result}</li>`;
     }
 
-    html += "</ol>";
+    html += "</ul>";
 
     document.getElementById("results").innerHTML =
         `<h3 class="results-heading">Results</h3>${html}`;
