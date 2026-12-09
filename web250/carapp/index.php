@@ -212,7 +212,6 @@ function fieldValue($car, $field) {
 }
 ?>
 
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -259,7 +258,7 @@ function fieldValue($car, $field) {
 
     <main>
 
-        <h2>Sneaky Snake's Used Cars Inventory</h2>
+        <h2 class="used-cars-heading">Sneaky Snake's Used Cars Inventory</h2>
 
         <?php if ($message !== ""): ?>
 
@@ -273,7 +272,9 @@ function fieldValue($car, $field) {
 
         <section>
 
-            <h3><?= $editCar ? "Edit Vehicle" : "Add a Vehicle" ?></h3>
+            <h3 class="used-cars-subheading">
+                <?= $editCar ? "Edit Vehicle" : "Add a Vehicle" ?>
+            </h3>
 
             <!-- The vehicle-form class identifies this form so its
                  controls can be styled separately from other forms. -->
@@ -433,7 +434,7 @@ function fieldValue($car, $field) {
 
         <section>
 
-            <h3>Current Inventory</h3>
+            <h3 class="used-cars-subheading">Current Inventory</h3>
 
             <?php if ($result && $result->num_rows > 0): ?>
 
@@ -568,4 +569,3 @@ if ($result) {
 
 $mysqli->close();
 ?>
-
