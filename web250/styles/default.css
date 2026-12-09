@@ -294,7 +294,7 @@ footer p {
 
 /* Inventory table */
 
-.used-cars-page #Grid {
+.used-cars-page #grid {
     width: 100%;
     min-width: 1400px;
     border-collapse: collapse;
@@ -304,7 +304,7 @@ footer p {
 
 /* Table headings */
 
-.used-cars-page #Grid th {
+.used-cars-page #grid th {
     background-color: #8F4325;
     color: #FFFDF8;
     padding: 12px;
@@ -315,7 +315,7 @@ footer p {
 
 /* Table cells */
 
-.used-cars-page #Grid td {
+.used-cars-page #grid td {
     padding: 10px;
     border: 1px solid #D8C8B8;
     white-space: nowrap;
@@ -323,41 +323,41 @@ footer p {
 
 /* Alternating inventory rows */
 
-.used-cars-page #Grid tr.odd {
+.used-cars-page #grid tr.odd {
     background-color: #FFFDF8;
 }
 
-.used-cars-page #Grid tr.even {
+.used-cars-page #grid tr.even {
     background-color: #F0E5D5;
 }
 
 /* Inventory row hover */
 
-.used-cars-page #Grid tbody tr:hover {
+.used-cars-page #grid tbody tr:hover {
     background-color: #E8D5C1;
 }
 
 /* Inventory action links */
 
-.used-cars-page #Grid td a {
+.used-cars-page #grid td a {
     color: #8F4325;
     font-weight: bold;
     text-decoration: none;
 }
 
-.used-cars-page #Grid td a:hover {
+.used-cars-page #grid td a:hover {
     color: #B65C32;
     text-decoration: underline;
 }
 
 /* Delete forms inside the inventory table */
 
-.used-cars-page #Grid td form {
+.used-cars-page #grid td form {
     display: inline-block;
     margin: 0;
 }
 
-.used-cars-page #Grid td button {
+.used-cars-page #grid td button {
     margin: 5px 0;
     padding: 6px 10px;
 }
