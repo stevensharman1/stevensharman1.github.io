@@ -1,3 +1,4 @@
+
 /* WEB250 Minimalist Fall Theme */
 
 * {
@@ -28,7 +29,7 @@ header {
     text-align: center;
 }
 
-/* Headings */
+/* Headings are defined here once for the entire website. */
 
 h1 {
     margin: 0;
@@ -54,6 +55,7 @@ nav a {
     font-weight: bold;
     margin: 0 4px;
 }
+
 nav a:hover {
     color: #B65C32;
 }
@@ -65,8 +67,6 @@ h6 {
     white-space: nowrap;
     margin: 10px 0;
 }
-
-
 
 /* Introduction Profile Photo */
 
@@ -129,6 +129,8 @@ footer p {
     }
 }
 
+/* Homepage image */
+
 .hero-image {
     display: block;
     width: 40%;
@@ -153,18 +155,20 @@ footer p {
     display: block;
     margin: 1rem auto;
 }
+
 .home-image {
     display: block;
     margin: 1rem auto;
     float: left;
 }
 
-
 /* =========================================
    SAM'S USED CARS PAGE
    These styles apply only to the Used Cars
    page and preserve the shared WEB250 theme.
    ========================================= */
+
+/* Main content area */
 
 .used-cars-page main {
     background-color: #FFFDF8;
@@ -173,13 +177,16 @@ footer p {
     max-width: 1200px;
 }
 
-.used-cars-page main h2 {
+/* Used Cars headings use classes instead of
+   redefining the h2 and h3 element selectors. */
+
+.used-cars-page .used-cars-heading {
     text-align: center;
     color: #3D3028;
     margin-bottom: 25px;
 }
 
-.used-cars-page main h3 {
+.used-cars-page .used-cars-subheading {
     color: #8F4325;
     border-bottom: 2px solid #D8C8B8;
     padding-bottom: 8px;
