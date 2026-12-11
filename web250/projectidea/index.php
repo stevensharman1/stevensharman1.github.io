@@ -11,7 +11,7 @@
     <title>Steven Sharman’s Sneaky Snake ✦ WEB250 ✦ Project Idea</title>
 
     <!-- Main WEB250 stylesheet -->
-    <link rel="stylesheet" href="/web250/styles/default.css">
+    <link rel="stylesheet" href="../styles/default.css">
     <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 
     <!-- Acumulus validator -->
