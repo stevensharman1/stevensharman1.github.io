@@ -34,7 +34,7 @@
     <!-- The vacation-image class identifies and styles the project destination image. -->
     <img
     class="vacation-image"
-    src="projectidea/images/vacation-spots.png"
+    src="images/vacation-spots.png"
     alt="Tropical island with a palm tree, sunshine, and ocean waves"
     width="300"
     height="200"
