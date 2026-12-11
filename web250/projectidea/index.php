@@ -10,25 +10,35 @@
 
     <title>Steven Sharman’s Sneaky Snake ✦ WEB250 ✦ Project Idea</title>
 
-    <!-- Main WEB250 stylesheet -->
+    <!-- Main WEB250 stylesheet shared by the website. -->
     <link rel="stylesheet" href="../styles/default.css">
+
     <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 
-    <!-- Acumulus validator -->
-    <script src="https://lint.page/kit/4d0fe3.js"></script>
+    <!-- Accumulus validator -->
+    <script src="https://lint.page/kit/4d0fe3.js"
+            crossorigin="anonymous"></script>
 </head>
 
 <body>
 
 <?php include '../components/header.php'; ?>
 
+<!-- The container class groups the main project content into one layout area. -->
 <main class="container">
-
-    <!-- Keep your existing Project Idea content here. -->
 
     <h2>Project Idea</h2>
 
     <h3>Vacation Spots Collection</h3>
+
+    <!-- The vacation-image class identifies and styles the project destination image. -->
+    <img
+        class="vacation-image"
+        src="../images/vacation-spots.jpg"
+        alt="Tropical vacation destination with a beach and ocean"
+        width="600"
+        height="400"
+    >
 
     <p>
         This project will allow users to create accounts and maintain
@@ -82,7 +92,8 @@
 <?php include '../components/footer.php'; ?>
 
 <!-- Vicunadator standards validator -->
-<script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+<script src="https://divonbriesen.github.io/teaching/tools/standards-check.js"
+        defer></script>
 
 </body>
 </html>
