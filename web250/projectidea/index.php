@@ -33,12 +33,12 @@
 
     <!-- The vacation-image class identifies and styles the project destination image. -->
     <img
-        class="vacation-image"
-        src="../images/vacation-spots.jpg"
-        alt="Tropical vacation destination with a beach and ocean"
-        width="600"
-        height="400"
-    >
+    class="vacation-image"
+    src="projectidea/images/vacation-spots.png"
+    alt="Tropical island with a palm tree, sunshine, and ocean waves"
+    width="300"
+    height="200"
+>
 
     <p>
         This project will allow users to create accounts and maintain
