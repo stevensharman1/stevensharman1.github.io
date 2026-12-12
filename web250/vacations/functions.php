@@ -4,15 +4,14 @@
 // Configure persistent PHP session storage.
 $sessionPath = '/data';
 
-// Use the persistent volume only if it exists and is writable.
 if (is_dir($sessionPath) && is_writable($sessionPath)) {
     ini_set('session.save_handler', 'files');
     ini_set('session.save_path', $sessionPath);
 } else {
-    error_log('VACATION ERROR: /data is missing or not writable.');
+    error_log('VACATION ERROR: Session directory unavailable.');
 }
 
-// Start the project session.
+// Configure and start the project session.
 if (session_status() === PHP_SESSION_NONE) {
 
     session_name('VACATIONSESSID');
@@ -28,13 +27,35 @@ if (session_status() === PHP_SESSION_NONE) {
         'samesite' => 'Lax'
     ]);
 
-    session_start();
+    $sessionStarted = session_start();
+
+    error_log('VACATION DEBUG: Session start: ' .
+        ($sessionStarted ? 'SUCCESS' : 'FAILED'));
+
+    // Log whether the browser supplied a session cookie.
+    error_log('VACATION DEBUG: Session cookie received: ' .
+        (isset($_COOKIE['VACATIONSESSID']) ? 'YES' : 'NO'));
+
+    // Log a fingerprint instead of exposing the session ID.
+    error_log('VACATION DEBUG: Session fingerprint: ' .
+        substr(hash('sha256', session_id()), 0, 12));
+
+    // Check whether PHP can access the session file.
+    $sessionFile = $sessionPath . '/sess_' . session_id();
+
+    error_log('VACATION DEBUG: Session file exists: ' .
+        (file_exists($sessionFile) ? 'YES' : 'NO'));
+
+    error_log('VACATION DEBUG: Session file readable: ' .
+        (is_readable($sessionFile) ? 'YES' : 'NO'));
+
+    error_log('VACATION DEBUG: CSRF exists after session start: ' .
+        (isset($_SESSION['vacations_csrf']) ? 'YES' : 'NO'));
 }
 
-// Log session storage diagnostics.
+// Log session storage configuration.
 error_log('VACATION SESSION PATH: ' . session_save_path());
 error_log('VACATION SESSION HANDLER: ' . ini_get('session.save_handler'));
-error_log('VACATION SESSION STATUS: ' . session_status());
 error_log('VACATION SESSION PATH WRITABLE: ' .
     (is_writable(session_save_path()) ? 'YES' : 'NO')
 );
