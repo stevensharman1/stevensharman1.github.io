@@ -64,7 +64,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 // Save session data before redirecting.
                 session_write_close();
-
+error_log('VACATION LOGIN: Session write completed.');
+                
                 header('Location: dashboard.php');
                 exit;
 
