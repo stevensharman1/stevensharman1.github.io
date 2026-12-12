@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ) {
 
                 // Regenerate the session ID after authentication.
-                if (!session_regenerate_id(true)) {
+                if (!session_regenerate_id(false)) {
                     throw new RuntimeException(
                         'Unable to regenerate the login session.'
                     );
