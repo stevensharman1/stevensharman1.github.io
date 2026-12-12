@@ -26,48 +26,119 @@ class VacationSessionHandler implements SessionHandlerInterface {
     }
 
     public function read(string $id): string|false {
-        $stmt = $this->pdo->prepare(
-            'SELECT session_data
-             FROM vacation_sessions
-             WHERE session_id = ?'
-        );
+        try {
+            $stmt = $this->pdo->prepare(
+                'SELECT session_data
+                 FROM vacation_sessions
+                 WHERE session_id = ?'
+            );
 
-        $stmt->execute([$id]);
-        $data = $stmt->fetchColumn();
+            $stmt->execute([$id]);
+            $data = $stmt->fetchColumn();
 
-        return $data === false ? '' : $data;
+            return $data === false ? '' : $data;
+
+        } catch (Throwable $exception) {
+            error_log(
+                'VACATION SESSION READ ERROR: ' .
+                $exception->getMessage()
+            );
+
+            return false;
+        }
     }
 
+    /*
+     * Save session data to MySQL.
+     */
     public function write(string $id, string $data): bool {
-        $stmt = $this->pdo->prepare(
-            'INSERT INTO vacation_sessions
-                (session_id, session_data, last_activity)
-             VALUES (?, ?, ?)
-             ON DUPLICATE KEY UPDATE
-                session_data = VALUES(session_data),
-                last_activity = VALUES(last_activity)'
-        );
+        try {
+            $stmt = $this->pdo->prepare(
+                'INSERT INTO vacation_sessions
+                    (session_id, session_data, last_activity)
+                 VALUES (?, ?, ?)
+                 ON DUPLICATE KEY UPDATE
+                    session_data = VALUES(session_data),
+                    last_activity = VALUES(last_activity)'
+            );
 
-        return $stmt->execute([$id, $data, time()]);
+            $result = $stmt->execute([
+                $id,
+                $data,
+                time()
+            ]);
+
+            error_log(
+                'VACATION SESSION WRITE: ID fingerprint: ' .
+                substr(hash('sha256', $id), 0, 12) .
+                ' | Data length: ' . strlen($data) .
+                ' | Contains user ID: ' .
+                (strpos($data, 'vacations_user_id') !== false
+                    ? 'YES'
+                    : 'NO') .
+                ' | Result: ' .
+                ($result ? 'SUCCESS' : 'FAILED')
+            );
+
+            return $result;
+
+        } catch (Throwable $exception) {
+
+            error_log(
+                'VACATION SESSION WRITE ERROR: ' .
+                $exception->getMessage()
+            );
+
+            return false;
+        }
     }
 
+    /*
+     * Delete a session.
+     */
     public function destroy(string $id): bool {
-        $stmt = $this->pdo->prepare(
-            'DELETE FROM vacation_sessions WHERE session_id = ?'
-        );
+        try {
+            $stmt = $this->pdo->prepare(
+                'DELETE FROM vacation_sessions
+                 WHERE session_id = ?'
+            );
 
-        return $stmt->execute([$id]);
+            return $stmt->execute([$id]);
+
+        } catch (Throwable $exception) {
+            error_log(
+                'VACATION SESSION DESTROY ERROR: ' .
+                $exception->getMessage()
+            );
+
+            return false;
+        }
     }
 
+    /*
+     * Remove expired sessions.
+     */
     public function gc(int $max_lifetime): int|false {
-        $stmt = $this->pdo->prepare(
-            'DELETE FROM vacation_sessions
-             WHERE last_activity < ?'
-        );
+        try {
+            $stmt = $this->pdo->prepare(
+                'DELETE FROM vacation_sessions
+                 WHERE last_activity < ?'
+            );
 
-        $stmt->execute([time() - $max_lifetime]);
+            $stmt->execute([
+                time() - $max_lifetime
+            ]);
 
-        return $stmt->rowCount();
+            return $stmt->rowCount();
+
+        } catch (Throwable $exception) {
+            error_log(
+                'VACATION SESSION GC ERROR: ' .
+                $exception->getMessage()
+            );
+
+            return false;
+        }
     }
 }
 
@@ -91,7 +162,10 @@ if (session_status() === PHP_SESSION_NONE) {
     session_set_save_handler($handler, true);
 
     if (!session_start()) {
-        error_log('VACATION ERROR: Could not start MySQL session.');
+        error_log(
+            'VACATION ERROR: Could not start MySQL session.'
+        );
+
         http_response_code(500);
         exit('Unable to start your session.');
     }
@@ -101,7 +175,11 @@ if (session_status() === PHP_SESSION_NONE) {
  * Safely display text.
  */
 function h($value): string {
-    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+    return htmlspecialchars(
+        (string)$value,
+        ENT_QUOTES,
+        'UTF-8'
+    );
 }
 
 /*
@@ -113,7 +191,8 @@ function csrfToken(): string {
         !is_string($_SESSION['vacations_csrf']) ||
         $_SESSION['vacations_csrf'] === ''
     ) {
-        $_SESSION['vacations_csrf'] = bin2hex(random_bytes(32));
+        $_SESSION['vacations_csrf'] =
+            bin2hex(random_bytes(32));
     }
 
     return $_SESSION['vacations_csrf'];
@@ -135,7 +214,10 @@ function verifyCsrf(): void {
 
     if (!$tokensMatch) {
         http_response_code(403);
-        exit('Your session expired. Refresh the page and try again.');
+
+        exit(
+            'Your session expired. Refresh the page and try again.'
+        );
     }
 }
 
@@ -176,6 +258,7 @@ function setFlash(string $message): void {
  */
 function getFlash(): string {
     $message = $_SESSION['vacations_flash'] ?? '';
+
     unset($_SESSION['vacations_flash']);
 
     return $message;
@@ -189,7 +272,11 @@ function validDateOrBlank(string $date): bool {
         return true;
     }
 
-    $parsed = DateTime::createFromFormat('Y-m-d', $date);
+    $parsed = DateTime::createFromFormat(
+        'Y-m-d',
+        $date
+    );
 
-    return $parsed && $parsed->format('Y-m-d') === $date;
+    return $parsed &&
+        $parsed->format('Y-m-d') === $date;
 }
