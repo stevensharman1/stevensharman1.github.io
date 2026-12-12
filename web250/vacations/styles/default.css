@@ -18,7 +18,8 @@ body {
 /* Header uses white text for contrast against dark teal. */
 header {
     background-color: #176B78;
-    color: #FFFFFF; /* White text contrasts with the teal background. */
+    /* White text contrasts with the dark teal header. */
+    color: #FFFFFF;
     padding: 25px;
     text-align: center;
 }
@@ -26,7 +27,8 @@ header {
 /* Main heading is defined only once. */
 h1 {
     margin: 0;
-    color: #FFFFFF; /* White heading contrasts with dark teal. */
+    /* White heading contrasts with the dark teal background. */
+    color: #FFFFFF;
     font-family: Georgia, serif;
 }
 
@@ -49,9 +51,10 @@ h4 {
     margin-top: 0;
 }
 
-/* Tagline class identifies the website description. */
+/* The tagline class identifies the website description. */
 .tagline {
-    color: #FFFFFF; /* White tagline contrasts with dark teal. */
+    /* White tagline contrasts with the dark teal header. */
+    color: #FFFFFF;
     margin: 5px 0 18px;
 }
 
@@ -63,13 +66,16 @@ nav {
     gap: 22px;
 }
 
+/* Navigation links are white for contrast against dark teal. */
 nav a {
-    color: #FFFFFF; /* White links contrast with dark teal. */
+    /* White links contrast with the dark teal header. */
+    color: #FFFFFF;
     text-decoration: none;
     font-weight: bold;
 }
 
 nav a:visited {
+    /* White visited links match the regular navigation links. */
     color: #FFFFFF;
 }
 
@@ -78,65 +84,68 @@ nav a:focus {
     color: #F2D7A5;
 }
 
-/* Container class centers the main page content. */
+/* The container class centers the main page content. */
 .container {
     max-width: 1000px;
     margin: 30px auto;
     padding: 0 15px;
 }
 
-/* Intro class separates the welcome section. */
+/* The intro class separates the welcome section. */
 .intro {
-    background-color: #FFFFFF; /* White panel separates the introduction from the aqua background. */
+    /* White panel separates the introduction from the aqua background. */
+    background-color: #FFFFFF;
     padding: 25px;
     border-radius: 10px;
     margin-bottom: 30px;
 }
 
-/* Beach-mark class keeps the small SVG illustration compact. */
+/* The beach-mark class keeps the small SVG illustration compact. */
 .beach-mark {
     display: block;
     max-width: 100px;
     margin: 12px 0;
 }
 
-/* Community class separates public vacation listings. */
+/* The community class separates public vacation listings. */
 .community {
     margin-bottom: 35px;
 }
 
-/* Spot-list class organizes vacation entries vertically. */
+/* The spot-list class organizes vacation entries vertically. */
 .spot-list {
     display: grid;
     gap: 15px;
 }
 
-/* Spot-item class styles individual vacation entries. */
+/* The spot-item class styles individual vacation entries. */
 .spot-item {
-    background-color: #FFFFFF; /* White separates each entry from the aqua background. */
+    /* White separates each entry from the aqua background. */
+    background-color: #FFFFFF;
     padding: 18px;
     border-left: 4px solid #238C9B;
     border-radius: 6px;
 }
 
-/* Location class highlights destination information. */
+/* The location class highlights destination information. */
 .location {
     color: #238C9B;
     font-weight: bold;
 }
 
-/* Contributor class separates author information. */
+/* The contributor class separates author information. */
 .contributor {
     border-top: 1px solid #D9EAEA;
     padding-top: 10px;
     font-size: 0.9rem;
 }
 
-/* Button-link class styles the main page action. */
+/* The button-link class styles the main page action. */
 .button-link {
     display: inline-block;
     background-color: #238C9B;
-    color: #FFFFFF; /* White text contrasts with the teal button. */
+    /* White button text contrasts with the teal button. */
+    color: #FFFFFF;
     padding: 10px 18px;
     border-radius: 6px;
     text-decoration: none;
@@ -144,6 +153,7 @@ nav a:focus {
 }
 
 .button-link:visited {
+    /* White visited button text matches the regular button text. */
     color: #FFFFFF;
 }
 
@@ -151,7 +161,7 @@ nav a:focus {
     background-color: #176B78;
 }
 
-/* Notice class displays confirmation messages. */
+/* The notice class displays confirmation messages. */
 .notice {
     background-color: #DDF1E5;
     padding: 12px;
@@ -161,7 +171,8 @@ nav a:focus {
 /* Footer uses white text against its dark teal background. */
 footer {
     background-color: #124F5A;
-    color: #FFFFFF; /* White footer text provides contrast. */
+    /* White footer text provides contrast with the dark teal background. */
+    color: #FFFFFF;
     padding: 20px;
     text-align: center;
 }
