@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 password_verify($password, $user['password_hash'])
             ) {
                 // Create a new session ID after successful authentication.
-                session_regenerate_id(true);
+                session_regenerate_id(false);
 
                 // Save the authenticated user's information.
                 $_SESSION['vacations_user_id'] = (int)$user['user_id'];
