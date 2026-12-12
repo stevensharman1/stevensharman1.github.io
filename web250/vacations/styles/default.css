@@ -5,7 +5,7 @@
     box-sizing: border-box;
 }
 
-/* The body is centered and limited for readable page content. */
+/* Centers the website and limits its overall width. */
 body {
     max-width: 1200px;
     margin: 0 auto;
@@ -15,23 +15,42 @@ body {
     line-height: 1.6;
 }
 
-/* Header uses white text for contrast against the teal background. */
+/* Header uses white text for contrast against dark teal. */
 header {
     background-color: #176B78;
-    color: #FFFFFF; /* White text improves contrast against dark teal. */
+    color: #FFFFFF; /* White text contrasts with the teal background. */
     padding: 25px;
     text-align: center;
 }
 
-header h1 {
+/* Main heading is defined only once. */
+h1 {
     margin: 0;
-    color: #FFFFFF; /* White heading contrasts with the teal header. */
+    color: #FFFFFF; /* White heading contrasts with dark teal. */
     font-family: Georgia, serif;
 }
 
-/* Tagline class identifies the website's short description. */
+/* Second-level heading is defined only once. */
+h2 {
+    color: #176B78;
+    font-family: Georgia, serif;
+}
+
+/* Third-level heading is defined only once. */
+h3 {
+    color: #176B78;
+    font-family: Georgia, serif;
+}
+
+/* Fourth-level heading is defined only once. */
+h4 {
+    color: #176B78;
+    font-family: Georgia, serif;
+}
+
+/* Tagline class identifies the website description. */
 .tagline {
-    color: #FFFFFF; /* White tagline remains readable in the header. */
+    color: #FFFFFF; /* White tagline contrasts with dark teal. */
     margin: 5px 0 18px;
 }
 
@@ -44,7 +63,7 @@ nav {
 }
 
 nav a {
-    color: #FFFFFF; /* White links contrast with the teal header. */
+    color: #FFFFFF; /* White links contrast with dark teal. */
     text-decoration: none;
     font-weight: bold;
 }
@@ -60,12 +79,12 @@ nav a:focus {
 
 /* Container class centers the main page content. */
 .container {
-    width: 92%;
     max-width: 1000px;
     margin: 30px auto;
+    padding: 0 15px;
 }
 
-/* Intro class separates the welcome section from other content. */
+/* Intro class separates the welcome section. */
 .intro {
     background-color: #FFFFFF; /* White panel separates the introduction from the aqua background. */
     padding: 25px;
@@ -73,35 +92,27 @@ nav a:focus {
     margin-bottom: 30px;
 }
 
-/* Beach illustration class keeps the SVG small. */
+/* Beach-mark class keeps the small SVG illustration compact. */
 .beach-mark {
     display: block;
-    width: 100px;
-    height: auto;
+    max-width: 100px;
     margin: 12px 0;
 }
 
-h2,
-h3,
-h4 {
-    color: #176B78;
-    font-family: Georgia, serif;
-}
-
-/* Community class separates the public vacation listings. */
+/* Community class separates public vacation listings. */
 .community {
     margin-bottom: 35px;
 }
 
-/* Spot-list class organizes the vacation entries vertically. */
+/* Spot-list class organizes vacation entries vertically. */
 .spot-list {
     display: grid;
     gap: 15px;
 }
 
-/* Spot-item class gives each vacation entry a simple background. */
+/* Spot-item class styles individual vacation entries. */
 .spot-item {
-    background-color: #FFFFFF; /* White makes each entry distinct from the page background. */
+    background-color: #FFFFFF; /* White separates each entry from the aqua background. */
     padding: 18px;
     border-left: 4px solid #238C9B;
     border-radius: 6px;
@@ -111,13 +122,13 @@ h4 {
     margin-top: 0;
 }
 
-/* Location class highlights destination names. */
+/* Location class highlights destination information. */
 .location {
     color: #238C9B;
     font-weight: bold;
 }
 
-/* Contributor class separates the entry author's information. */
+/* Contributor class separates author information. */
 .contributor {
     border-top: 1px solid #D9EAEA;
     padding-top: 10px;
@@ -128,7 +139,7 @@ h4 {
 .button-link {
     display: inline-block;
     background-color: #238C9B;
-    color: #FFFFFF; /* White text provides contrast on the teal button. */
+    color: #FFFFFF; /* White text contrasts with the teal button. */
     padding: 10px 18px;
     border-radius: 6px;
     text-decoration: none;
@@ -150,10 +161,10 @@ h4 {
     border-radius: 6px;
 }
 
-/* Footer uses white text against a dark teal background. */
+/* Footer uses white text against its dark teal background. */
 footer {
     background-color: #124F5A;
-    color: #FFFFFF; /* White footer text is used for contrast. */
+    color: #FFFFFF; /* White footer text provides contrast. */
     padding: 20px;
     text-align: center;
 }
@@ -173,7 +184,6 @@ footer p {
     }
 
     .container {
-        width: 94%;
         margin: 20px auto;
     }
 
