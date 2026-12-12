@@ -1,5 +1,10 @@
 
 <?php
+/*
+ * Vacation Spots - Login
+ * Authenticates users and saves their session information.
+ */
+
 require_once 'functions.php';
 require_once 'config_db.php';
 
@@ -7,7 +12,7 @@ $error = '';
 $flash = getFlash();
 $username = '';
 
-// Already logged-in visitors can go directly to their dashboard.
+// Redirect visitors who are already logged in.
 if (isLoggedIn()) {
     header('Location: dashboard.php');
     exit;
@@ -16,19 +21,21 @@ if (isLoggedIn()) {
 // Process login form submissions.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    error_log('VACATION LOGIN: POST received');
-
-    verifyCsrf();
-
-    error_log('VACATION LOGIN: CSRF passed');
-
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
 
+    // Verify the form's CSRF token.
+    verifyCsrf();
+
     if ($username === '' || $password === '') {
+
         $error = 'Please enter your username and password.';
+
     } else {
+
         try {
+
+            // Find the account using the submitted username.
             $statement = $pdo->prepare(
                 'SELECT * FROM vacation_users WHERE username = ?'
             );
@@ -36,56 +43,82 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $statement->execute([$username]);
             $user = $statement->fetch();
 
+            // Verify the submitted password.
             if (
                 $user &&
                 password_verify($password, $user['password_hash'])
             ) {
 
-                
+                // Regenerate the session ID after authentication.
+                if (!session_regenerate_id(true)) {
+                    throw new RuntimeException(
+                        'Unable to regenerate the login session.'
+                    );
+                }
 
-                // Store the authenticated user's information.
+                // Save the authenticated user's information.
                 $_SESSION['vacations_user_id'] = (int)$user['user_id'];
                 $_SESSION['vacations_username'] = $user['username'];
                 $_SESSION['vacations_first_name'] = $user['first_name'];
 
-                setFlash('Welcome back, ' . $user['first_name'] . '!');
+                // Save a welcome message for the dashboard.
+                setFlash(
+                    'Welcome back, ' . $user['first_name'] . '!'
+                );
 
-                // Confirm that the login information is present.
-                error_log('VACATION LOGIN: User ID saved: ' .
-                    (isset($_SESSION['vacations_user_id']) ? 'YES' : 'NO'));
+                // Confirm that the login information was saved.
+                if (!isLoggedIn()) {
+                    throw new RuntimeException(
+                        'Login information was not saved.'
+                    );
+                }
 
-                error_log('VACATION LOGIN: Login status before save: ' .
-                    (isLoggedIn() ? 'LOGGED IN' : 'NOT LOGGED IN'));
+                // Write session data before redirecting.
+                if (!session_write_close()) {
+                    throw new RuntimeException(
+                        'Unable to save the login session.'
+                    );
+                }
 
-                // Save session data before redirecting.
-                session_write_close();
-error_log('VACATION LOGIN: Session write completed.');
-                
+                // Open the dashboard.
                 header('Location: dashboard.php');
                 exit;
 
             } else {
+
                 $error = 'Incorrect username or password.';
             }
 
         } catch (PDOException $exception) {
-            error_log($exception->getMessage());
+
+            error_log(
+                'VACATION LOGIN DATABASE ERROR: ' .
+                $exception->getMessage()
+            );
+
             $error = 'A database error occurred. Please try again.';
 
         } catch (RuntimeException $exception) {
-            error_log($exception->getMessage());
+
+            error_log(
+                'VACATION LOGIN SESSION ERROR: ' .
+                $exception->getMessage()
+            );
+
             $error = 'Unable to establish your login session. Please try again.';
         }
     }
 }
 
-// Generate the form's CSRF token.
+// Generate or retrieve the form's CSRF token.
 $token = csrfToken();
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -93,18 +126,22 @@ $token = csrfToken();
 
     <link rel="stylesheet" href="styles/default.css">
 
+    <!-- Accumulus validator. -->
     <script src="https://lint.page/kit/4d0fe3.js"></script>
+
 </head>
 
 <body>
 
 <header>
+
     <h1>Vacation Spots</h1>
 
     <nav aria-label="Main navigation">
         <a href="index.php">Home</a>
         <a href="register.php">Create Account</a>
     </nav>
+
 </header>
 
 <main class="container narrow">
@@ -114,11 +151,19 @@ $token = csrfToken();
     <p>Log in to manage your vacation collection.</p>
 
     <?php if ($flash !== ''): ?>
-        <p class="notice"><?= h($flash) ?></p>
+
+        <p class="notice">
+            <?= h($flash) ?>
+        </p>
+
     <?php endif; ?>
 
     <?php if ($error !== ''): ?>
-        <p class="error"><?= h($error) ?></p>
+
+        <p class="error">
+            <?= h($error) ?>
+        </p>
+
     <?php endif; ?>
 
     <form method="post" action="login.php" class="site-form">
@@ -130,6 +175,7 @@ $token = csrfToken();
         >
 
         <label for="username">Username</label>
+
         <input
             type="text"
             id="username"
@@ -140,6 +186,7 @@ $token = csrfToken();
         >
 
         <label for="password">Password</label>
+
         <input
             type="password"
             id="password"
@@ -160,11 +207,19 @@ $token = csrfToken();
 </main>
 
 <footer>
+
     <p>Designed by Sneaky Snake Productions</p>
+
     <p>Steven Sharman &copy; 2026</p>
+
 </footer>
 
-<script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+<!-- Standards validator. -->
+<script
+    src="https://divonbriesen.github.io/teaching/tools/standards-check.js"
+    defer
+></script>
 
 </body>
+
 </html>
