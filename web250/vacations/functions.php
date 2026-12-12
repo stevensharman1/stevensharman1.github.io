@@ -28,7 +28,15 @@ if (session_status() === PHP_SESSION_NONE) {
     ]);
 
     $sessionStarted = session_start();
+error_log('VACATION SESSION CHECK: User ID after opening session: ' .
+    (isset($_SESSION['vacations_user_id'])
+        ? 'PRESENT'
+        : 'MISSING'));
 
+error_log('VACATION SESSION CHECK: Username after opening session: ' .
+    (isset($_SESSION['vacations_username'])
+        ? 'PRESENT'
+        : 'MISSING'));
     error_log('VACATION REQUEST METHOD: ' . ($_SERVER['REQUEST_METHOD'] ?? 'UNKNOWN'));
 error_log('VACATION REQUEST URI: ' . ($_SERVER['REQUEST_URI'] ?? 'UNKNOWN'));
 error_log('VACATION REQUEST HOST: ' . ($_SERVER['HTTP_HOST'] ?? 'UNKNOWN'));
