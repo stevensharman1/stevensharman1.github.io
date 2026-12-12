@@ -1,8 +1,32 @@
-
 <?php
+/*
+ * Vacation Spots - Add Destination
+ * Allows authenticated users to add destinations to their collection.
+ */
+
 require_once 'functions.php';
 require_once 'config_db.php';
 
+// Record session information before checking authentication.
+error_log(
+    'VACATION ADD SPOT: Session status: ' . session_status()
+);
+
+error_log(
+    'VACATION ADD SPOT: User ID: ' .
+    (isset($_SESSION['vacations_user_id']) ? 'PRESENT' : 'MISSING')
+);
+
+error_log(
+    'VACATION ADD SPOT: Session save path: ' . session_save_path()
+);
+
+error_log(
+    'VACATION ADD SPOT: Session handler: ' .
+    ini_get('session.save_handler')
+);
+
+// Require an authenticated user.
 requireLogin();
 
 $error = '';
@@ -14,10 +38,13 @@ $date = '';
 $ratingInput = '';
 $notes = '';
 
+// Process the submitted destination form.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+    // Verify the submitted CSRF token.
     verifyCsrf();
 
+    // Collect and clean form values.
     $name = trim($_POST['spot_name'] ?? '');
     $city = trim($_POST['city'] ?? '');
     $country = trim($_POST['country'] ?? '');
@@ -25,10 +52,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $ratingInput = $_POST['rating'] ?? '';
     $notes = trim($_POST['notes'] ?? '');
 
+    // Validate required fields.
     if ($name === '' || $city === '' || $country === '') {
+
         $error = 'Please complete all required fields.';
 
     } elseif (!validDateOrBlank($date)) {
+
         $error = 'Please enter a valid date.';
 
     } elseif (
@@ -39,18 +69,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             (int)$ratingInput > 5
         )
     ) {
+
         $error = 'Rating must be between 1 and 5.';
 
     } else {
 
         try {
+
+            // Convert the rating into an integer or NULL.
             $rating = $ratingInput === ''
                 ? null
                 : (int)$ratingInput;
 
+            // Insert the destination for the logged-in user.
             $statement = $pdo->prepare(
                 'INSERT INTO vacation_spots
-                (user_id, spot_name, city, country, visit_date, rating, notes)
+                (
+                    user_id,
+                    spot_name,
+                    city,
+                    country,
+                    visit_date,
+                    rating,
+                    notes
+                )
                 VALUES (?, ?, ?, ?, ?, ?, ?)'
             );
 
@@ -64,35 +106,47 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $notes
             ]);
 
+            // Display a confirmation on the dashboard.
             setFlash('Vacation spot added successfully.');
 
             header('Location: dashboard.php');
             exit;
 
-       } catch (PDOException $exception) {
-    error_log('Vacation spot insert failed: ' . $exception->getMessage());
+        } catch (PDOException $exception) {
 
-    $error = 'Database error: ' . $exception->getMessage();
-}
+            // Record the database error for troubleshooting.
+            error_log(
+                'VACATION ADD SPOT DATABASE ERROR: ' .
+                $exception->getMessage()
+            );
+
+            $error = 'A database error occurred. Please try again.';
+        }
     }
 }
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Vacation Spots | Add a Vacation Spot</title>
 
     <link rel="stylesheet" href="styles/default.css">
+
+    <!-- Accumulus validator. -->
     <script src="https://lint.page/kit/4d0fe3.js"></script>
+
 </head>
 
 <body>
 
 <header>
+
     <h1>Vacation Spots</h1>
 
     <nav aria-label="Main navigation">
@@ -100,6 +154,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <a href="dashboard.php">My Dashboard</a>
         <a href="logout.php">Log Out</a>
     </nav>
+
 </header>
 
 <main class="container narrow">
@@ -109,7 +164,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <p>Save another destination to your collection.</p>
 
     <?php if ($error !== ''): ?>
-        <p class="error"><?= h($error) ?></p>
+
+        <p class="error">
+            <?= h($error) ?>
+        </p>
+
     <?php endif; ?>
 
     <form method="post" action="add_spot.php" class="site-form">
@@ -121,6 +180,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         >
 
         <label for="spot_name">Destination Name</label>
+
         <input
             type="text"
             id="spot_name"
@@ -131,6 +191,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         >
 
         <label for="city">City</label>
+
         <input
             type="text"
             id="city"
@@ -141,6 +202,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         >
 
         <label for="country">Country</label>
+
         <input
             type="text"
             id="country"
@@ -151,6 +213,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         >
 
         <label for="visit_date">Visit Date</label>
+
         <input
             type="date"
             id="visit_date"
@@ -159,10 +222,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         >
 
         <label for="rating">Rating</label>
+
         <select id="rating" name="rating">
+
             <option value="">No Rating</option>
 
             <?php for ($i = 1; $i <= 5; $i++): ?>
+
                 <option
                     value="<?= $i ?>"
                     <?= ((string)$ratingInput === (string)$i)
@@ -171,11 +237,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 >
                     <?= $i ?> / 5
                 </option>
+
             <?php endfor; ?>
 
         </select>
 
         <label for="notes">Notes</label>
+
         <textarea
             id="notes"
             name="notes"
@@ -190,11 +258,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </main>
 
 <footer>
+
     <p>Designed by Sneaky Snake Productions</p>
+
     <p>Steven Sharman &copy; 2026</p>
+
 </footer>
 
-<script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+<!-- Standards validator. -->
+<script
+    src="https://divonbriesen.github.io/teaching/tools/standards-check.js"
+    defer
+></script>
 
 </body>
+
 </html>
