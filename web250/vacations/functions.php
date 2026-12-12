@@ -1,36 +1,79 @@
-
 <?php
-
 /*
  * Vacation Spots - Shared Functions
- * Configure one consistent session for the entire application.
+ * Stores PHP sessions in the MySQL vacation_sessions table.
  */
 
-// Use the persistent Wasmer volume for PHP sessions.
-$sessionPath = '/data';
+require_once __DIR__ . '/config_db.php';
 
-if (!is_dir($sessionPath) || !is_writable($sessionPath)) {
-    error_log('VACATION ERROR: /data is missing or not writable.');
-    http_response_code(500);
-    exit('Session storage is unavailable.');
+/*
+ * Custom MySQL session handler.
+ */
+class VacationSessionHandler implements SessionHandlerInterface {
+
+    private PDO $pdo;
+
+    public function __construct(PDO $pdo) {
+        $this->pdo = $pdo;
+    }
+
+    public function open(string $path, string $name): bool {
+        return true;
+    }
+
+    public function close(): bool {
+        return true;
+    }
+
+    public function read(string $id): string|false {
+        $stmt = $this->pdo->prepare(
+            'SELECT session_data
+             FROM vacation_sessions
+             WHERE session_id = ?'
+        );
+
+        $stmt->execute([$id]);
+        $data = $stmt->fetchColumn();
+
+        return $data === false ? '' : $data;
+    }
+
+    public function write(string $id, string $data): bool {
+        $stmt = $this->pdo->prepare(
+            'INSERT INTO vacation_sessions
+                (session_id, session_data, last_activity)
+             VALUES (?, ?, ?)
+             ON DUPLICATE KEY UPDATE
+                session_data = VALUES(session_data),
+                last_activity = VALUES(last_activity)'
+        );
+
+        return $stmt->execute([$id, $data, time()]);
+    }
+
+    public function destroy(string $id): bool {
+        $stmt = $this->pdo->prepare(
+            'DELETE FROM vacation_sessions WHERE session_id = ?'
+        );
+
+        return $stmt->execute([$id]);
+    }
+
+    public function gc(int $max_lifetime): int|false {
+        $stmt = $this->pdo->prepare(
+            'DELETE FROM vacation_sessions
+             WHERE last_activity < ?'
+        );
+
+        $stmt->execute([time() - $max_lifetime]);
+
+        return $stmt->rowCount();
+    }
 }
 
-ini_set('session.save_handler', 'files');
-ini_set('session.save_path', $sessionPath);
-ini_set('session.use_only_cookies', '1');
-ini_set('session.use_strict_mode', '1');
-ini_set('session.use_trans_sid', '0');
-
-// Detect HTTPS, including the forwarded protocol from a trusted proxy.
-$isSecure = (
-    (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-    || (
-        isset($_SERVER['HTTP_X_FORWARDED_PROTO'])
-        && strtolower($_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https'
-    )
-);
-
-// Start the application session.
+/*
+ * Configure the application session.
+ */
 if (session_status() === PHP_SESSION_NONE) {
 
     session_name('VACATIONSESSID');
@@ -38,57 +81,33 @@ if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params([
         'lifetime' => 0,
         'path' => '/web250/vacations/',
-        'secure' => $isSecure,
+        'secure' => true,
         'httponly' => true,
         'samesite' => 'Lax'
     ]);
 
+    $handler = new VacationSessionHandler($pdo);
+
+    session_set_save_handler($handler, true);
+
     if (!session_start()) {
-        error_log('VACATION ERROR: Session could not start.');
+        error_log('VACATION ERROR: Could not start MySQL session.');
         http_response_code(500);
         exit('Unable to start your session.');
     }
 }
 
-// Diagnostic information without exposing cookie values or session IDs.
-
-$sessionFile = session_save_path() . '/sess_' . session_id();
-
-error_log('VACATION REQUEST: ' .
-    ($_SERVER['REQUEST_METHOD'] ?? 'UNKNOWN') . ' ' .
-    ($_SERVER['REQUEST_URI'] ?? 'UNKNOWN'));
-
-error_log('VACATION SESSION: Cookie received: ' .
-    (isset($_COOKIE['VACATIONSESSID']) ? 'YES' : 'NO'));
-
-error_log('VACATION SESSION: Fingerprint: ' .
-    substr(hash('sha256', session_id()), 0, 12));
-
-error_log('VACATION SESSION: File exists: ' .
-    (file_exists($sessionFile) ? 'YES' : 'NO'));
-
-error_log('VACATION SESSION: File readable: ' .
-    (is_readable($sessionFile) ? 'YES' : 'NO'));
-
-error_log('VACATION SESSION: File size: ' .
-    (file_exists($sessionFile) ? filesize($sessionFile) : 0));
-
-error_log('VACATION SESSION: Save path: ' . session_save_path());
-
-error_log('VACATION SESSION: User ID present: ' .
-    (isset($_SESSION['vacations_user_id']) ? 'YES' : 'NO'));
-
-error_log('VACATION SESSION: CSRF present: ' .
-    (isset($_SESSION['vacations_csrf']) ? 'YES' : 'NO'));
-
-// Safely display text.
+/*
+ * Safely display text.
+ */
 function h($value): string {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
 
-// Generate or retrieve the CSRF token.
+/*
+ * Generate or retrieve the CSRF token.
+ */
 function csrfToken(): string {
-
     if (
         !isset($_SESSION['vacations_csrf']) ||
         !is_string($_SESSION['vacations_csrf']) ||
@@ -100,9 +119,10 @@ function csrfToken(): string {
     return $_SESSION['vacations_csrf'];
 }
 
-// Verify submitted forms.
+/*
+ * Verify submitted forms.
+ */
 function verifyCsrf(): void {
-
     $submittedToken = $_POST['csrf_token'] ?? '';
     $sessionToken = $_SESSION['vacations_csrf'] ?? '';
 
@@ -119,44 +139,52 @@ function verifyCsrf(): void {
     }
 }
 
-// Check login status.
+/*
+ * Check login status.
+ */
 function isLoggedIn(): bool {
     return isset($_SESSION['vacations_user_id'])
         && (int)$_SESSION['vacations_user_id'] > 0;
 }
 
-// Require authentication.
+/*
+ * Require authentication.
+ */
 function requireLogin(): void {
-
     if (!isLoggedIn()) {
         header('Location: login.php');
         exit;
     }
 }
 
-// Return current user ID.
+/*
+ * Return current user ID.
+ */
 function currentUserId(): int {
     return (int)($_SESSION['vacations_user_id'] ?? 0);
 }
 
-// Store temporary messages.
+/*
+ * Store temporary messages.
+ */
 function setFlash(string $message): void {
     $_SESSION['vacations_flash'] = $message;
 }
 
-// Retrieve temporary messages.
+/*
+ * Retrieve temporary messages.
+ */
 function getFlash(): string {
-
     $message = $_SESSION['vacations_flash'] ?? '';
-
     unset($_SESSION['vacations_flash']);
 
     return $message;
 }
 
-// Validate optional dates.
+/*
+ * Validate optional dates.
+ */
 function validDateOrBlank(string $date): bool {
-
     if ($date === '') {
         return true;
     }
