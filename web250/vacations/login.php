@@ -40,8 +40,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $user &&
                 password_verify($password, $user['password_hash'])
             ) {
-                // Regenerate the session ID after successful authentication.
-                session_regenerate_id(false);
+
+                // Regenerate the session ID and remove the old session.
+                if (!session_regenerate_id(true)) {
+                    throw new RuntimeException(
+                        'Unable to regenerate the login session.'
+                    );
+                }
 
                 // Store the authenticated user's information.
                 $_SESSION['vacations_user_id'] = (int)$user['user_id'];
@@ -50,11 +55,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 setFlash('Welcome back, ' . $user['first_name'] . '!');
 
+                // Confirm that the login information is present.
+                error_log('VACATION LOGIN: User ID saved: ' .
+                    (isset($_SESSION['vacations_user_id']) ? 'YES' : 'NO'));
+
+                error_log('VACATION LOGIN: Login status before save: ' .
+                    (isLoggedIn() ? 'LOGGED IN' : 'NOT LOGGED IN'));
+
                 // Save session data before redirecting.
                 session_write_close();
 
                 header('Location: dashboard.php');
                 exit;
+
             } else {
                 $error = 'Incorrect username or password.';
             }
@@ -62,6 +75,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } catch (PDOException $exception) {
             error_log($exception->getMessage());
             $error = 'A database error occurred. Please try again.';
+
+        } catch (RuntimeException $exception) {
+            error_log($exception->getMessage());
+            $error = 'Unable to establish your login session. Please try again.';
         }
     }
 }
@@ -79,6 +96,7 @@ $token = csrfToken();
     <title>Vacation Spots | Welcome Back</title>
 
     <link rel="stylesheet" href="styles/default.css">
+
     <script src="https://lint.page/kit/4d0fe3.js"></script>
 </head>
 
@@ -137,9 +155,6 @@ $token = csrfToken();
         <button type="submit">Log In</button>
 
     </form>
-
-    <!-- Temporary session diagnostic. Remove after testing. -->
-    <p>Session ID: <?= h(session_id()) ?></p>
 
     <p>
         Don't have an account?
