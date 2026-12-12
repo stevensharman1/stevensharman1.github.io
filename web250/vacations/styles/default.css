@@ -1,46 +1,56 @@
 
-/* Vacation Spots - Coastal Beach Theme */
+/* Vacation Spots - Simple Coastal Theme */
 
 * {
     box-sizing: border-box;
 }
 
+/* The body is centered and limited for readable page content. */
 body {
-    margin: 0;
+    max-width: 1200px;
+    margin: 0 auto;
     background-color: #EAF6F6;
     color: #294B50;
     font-family: "Nunito Sans", Arial, sans-serif;
-    line-height: 1.7;
+    line-height: 1.6;
 }
 
-/* Main site header */
+/* Header uses white text for contrast against the teal background. */
 header {
     background-color: #176B78;
-    color: #FFFFFF;
-    padding: 28px 20px;
+    color: #FFFFFF; /* White text improves contrast against dark teal. */
+    padding: 25px;
     text-align: center;
 }
 
 header h1 {
-    margin: 0 0 12px;
-    color: #FFFFFF;
+    margin: 0;
+    color: #FFFFFF; /* White heading contrasts with the teal header. */
     font-family: Georgia, serif;
-    font-size: 2.3rem;
-    letter-spacing: 1px;
 }
 
-/* Navigation groups the primary site links */
+/* Tagline class identifies the website's short description. */
+.tagline {
+    color: #FFFFFF; /* White tagline remains readable in the header. */
+    margin: 5px 0 18px;
+}
+
+/* Navigation displays the main website links. */
 nav {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 24px;
+    gap: 22px;
 }
 
 nav a {
-    color: #FFFFFF;
+    color: #FFFFFF; /* White links contrast with the teal header. */
     text-decoration: none;
-    font-weight: 700;
+    font-weight: bold;
+}
+
+nav a:visited {
+    color: #FFFFFF;
 }
 
 nav a:hover,
@@ -48,157 +58,103 @@ nav a:focus {
     color: #F2D7A5;
 }
 
-/* Main content container */
+/* Container class centers the main page content. */
 .container {
-    width: min(1100px, 92%);
-    margin: 35px auto;
+    width: 92%;
+    max-width: 1000px;
+    margin: 30px auto;
 }
 
-.narrow {
-    max-width: 620px;
-}
-
-/* Introduction section */
+/* Intro class separates the welcome section from other content. */
 .intro {
-    background-color: #FFFFFF;
-    border-radius: 14px;
-    padding: 35px;
-    margin-bottom: 40px;
-    border-bottom: 5px solid #B9DFDF;
-    box-shadow: 0 4px 14px rgba(23, 107, 120, 0.08);
+    background-color: #FFFFFF; /* White panel separates the introduction from the aqua background. */
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+/* Beach illustration class keeps the SVG small. */
+.beach-mark {
+    display: block;
+    width: 100px;
+    height: auto;
+    margin: 12px 0;
 }
 
 h2,
-h3 {
+h3,
+h4 {
     color: #176B78;
     font-family: Georgia, serif;
 }
 
-h2 {
-    font-size: 1.8rem;
+/* Community class separates the public vacation listings. */
+.community {
+    margin-bottom: 35px;
 }
 
-/* Vacation destination cards */
-.spot-grid {
+/* Spot-list class organizes the vacation entries vertically. */
+.spot-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-    gap: 24px;
+    gap: 15px;
 }
 
-.spot-card {
-    background-color: #FFFFFF;
-    border-radius: 14px;
-    padding: 23px;
-    border: 1px solid #CDE5E4;
-    box-shadow: 0 4px 12px rgba(23, 107, 120, 0.08);
-    overflow-wrap: anywhere;
-    transition: transform 0.2s ease;
+/* Spot-item class gives each vacation entry a simple background. */
+.spot-item {
+    background-color: #FFFFFF; /* White makes each entry distinct from the page background. */
+    padding: 18px;
+    border-left: 4px solid #238C9B;
+    border-radius: 6px;
 }
 
-.spot-card:hover {
-    transform: translateY(-4px);
-}
-
-.spot-card h3 {
+.spot-item h4 {
     margin-top: 0;
-    font-size: 1.35rem;
 }
 
+/* Location class highlights destination names. */
 .location {
     color: #238C9B;
-    font-weight: 700;
+    font-weight: bold;
 }
 
+/* Contributor class separates the entry author's information. */
 .contributor {
     border-top: 1px solid #D9EAEA;
-    padding-top: 12px;
+    padding-top: 10px;
     font-size: 0.9rem;
 }
 
-/* Forms */
-.site-form {
-    display: grid;
-    gap: 12px;
-    background-color: #FFFFFF;
-    padding: 28px;
-    border-radius: 14px;
-    border: 1px solid #CDE5E4;
-    box-shadow: 0 4px 12px rgba(23, 107, 120, 0.08);
-}
-
-.site-form label {
-    font-weight: 700;
-    margin-top: 6px;
-}
-
-.site-form input,
-.site-form select,
-.site-form textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #B9D5D5;
-    border-radius: 7px;
-    background-color: #FAFEFE;
-    color: #294B50;
-    font: inherit;
-}
-
-.site-form input:focus,
-.site-form select:focus,
-.site-form textarea:focus {
-    outline: 2px solid #238C9B;
-}
-
-/* Buttons */
-button,
+/* Button-link class styles the main page action. */
 .button-link {
     display: inline-block;
-    width: fit-content;
-    padding: 11px 21px;
-    margin-top: 12px;
-    border: none;
-    border-radius: 7px;
     background-color: #238C9B;
-    color: #FFFFFF;
-    font: inherit;
-    font-weight: 700;
+    color: #FFFFFF; /* White text provides contrast on the teal button. */
+    padding: 10px 18px;
+    border-radius: 6px;
     text-decoration: none;
-    cursor: pointer;
+    font-weight: bold;
 }
 
-button:hover,
-.button-link:hover {
-    background-color: #F28C70;
+.button-link:visited {
     color: #FFFFFF;
 }
 
-.danger-button {
-    background-color: #A94D43;
+.button-link:hover {
+    background-color: #176B78;
 }
 
-/* Messages */
-.notice,
-.error {
-    padding: 14px;
-    border-radius: 8px;
-}
-
+/* Notice class displays confirmation messages. */
 .notice {
     background-color: #DDF1E5;
-    border: 1px solid #A6D1B4;
+    padding: 12px;
+    border-radius: 6px;
 }
 
-.error {
-    background-color: #FCE6E1;
-    border: 1px solid #E8B6A9;
-}
-
-/* Footer */
+/* Footer uses white text against a dark teal background. */
 footer {
-    margin-top: 55px;
-    padding: 28px 20px;
     background-color: #124F5A;
-    color: #FFFFFF;
+    color: #FFFFFF; /* White footer text is used for contrast. */
+    padding: 20px;
     text-align: center;
 }
 
@@ -206,36 +162,23 @@ footer p {
     margin: 5px;
 }
 
-/* Inline forms keep delete controls beside their content */
-.inline-form {
-    display: inline;
-}
-
-.text-link {
-    margin-left: 12px;
-}
-
-/* Responsive layout */
+/* Responsive layout for smaller screens. */
 @media (max-width: 600px) {
     header {
-        padding: 22px 12px;
-    }
-
-    header h1 {
-        font-size: 1.8rem;
+        padding: 18px 10px;
     }
 
     nav {
-        gap: 12px 18px;
+        gap: 12px;
     }
 
     .container {
-        margin: 22px auto;
+        width: 94%;
+        margin: 20px auto;
     }
 
     .intro,
-    .site-form {
-        padding: 20px;
+    .spot-item {
+        padding: 16px;
     }
 }
-
