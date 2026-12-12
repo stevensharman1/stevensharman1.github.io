@@ -13,7 +13,9 @@ if (isLoggedIn()) {
     exit;
 }
 
+// Process login form submissions.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
     error_log('VACATION LOGIN: POST received');
 
     verifyCsrf();
@@ -38,22 +40,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $user &&
                 password_verify($password, $user['password_hash'])
             ) {
-                // Create a new session ID after successful authentication.
+                // Regenerate the session ID after successful authentication.
                 session_regenerate_id(false);
 
-                // Save the authenticated user's information.
+                // Store the authenticated user's information.
                 $_SESSION['vacations_user_id'] = (int)$user['user_id'];
                 $_SESSION['vacations_username'] = $user['username'];
                 $_SESSION['vacations_first_name'] = $user['first_name'];
 
                 setFlash('Welcome back, ' . $user['first_name'] . '!');
 
-                // Save session information before redirecting.
+                // Save session data before redirecting.
                 session_write_close();
 
                 header('Location: dashboard.php');
                 exit;
-
             } else {
                 $error = 'Incorrect username or password.';
             }
@@ -64,6 +65,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
+// Generate the form's CSRF token.
+$token = csrfToken();
 ?>
 
 <!DOCTYPE html>
@@ -108,7 +112,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input
             type="hidden"
             name="csrf_token"
-            value="<?= h(csrfToken()) ?>"
+            value="<?= h($token) ?>"
         >
 
         <label for="username">Username</label>
@@ -133,6 +137,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <button type="submit">Log In</button>
 
     </form>
+
+    <!-- Temporary session diagnostic. Remove after testing. -->
+    <p>Session ID: <?= h(session_id()) ?></p>
 
     <p>
         Don't have an account?
