@@ -51,12 +51,29 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 // Diagnostic information without exposing cookie values or session IDs.
+// Diagnostic information without exposing cookie values or session IDs.
+$sessionFile = session_save_path() . '/sess_' . session_id();
+
 error_log('VACATION REQUEST: ' .
     ($_SERVER['REQUEST_METHOD'] ?? 'UNKNOWN') . ' ' .
     ($_SERVER['REQUEST_URI'] ?? 'UNKNOWN'));
 
 error_log('VACATION SESSION: Cookie received: ' .
     (isset($_COOKIE['VACATIONSESSID']) ? 'YES' : 'NO'));
+
+error_log('VACATION SESSION: Fingerprint: ' .
+    substr(hash('sha256', session_id()), 0, 12));
+
+error_log('VACATION SESSION: File exists: ' .
+    (file_exists($sessionFile) ? 'YES' : 'NO'));
+
+error_log('VACATION SESSION: File readable: ' .
+    (is_readable($sessionFile) ? 'YES' : 'NO'));
+
+error_log('VACATION SESSION: File size: ' .
+    (file_exists($sessionFile) ? filesize($sessionFile) : 0));
+
+error_log('VACATION SESSION: Save path: ' . session_save_path());
 
 error_log('VACATION SESSION: User ID present: ' .
     (isset($_SESSION['vacations_user_id']) ? 'YES' : 'NO'));
