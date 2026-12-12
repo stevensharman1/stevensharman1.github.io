@@ -14,7 +14,11 @@ if (isLoggedIn()) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    error_log('VACATION LOGIN: POST received');
+
     verifyCsrf();
+
+    error_log('VACATION LOGIN: CSRF passed');
 
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
