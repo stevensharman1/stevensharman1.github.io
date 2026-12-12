@@ -41,8 +41,18 @@ $notes = '';
 // Process the submitted destination form.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+    // Diagnostic information for the form submission.
+    error_log('VACATION ADD POST: POST request received.');
+
+    error_log(
+        'VACATION ADD POST: User ID: ' .
+        (isset($_SESSION['vacations_user_id']) ? 'PRESENT' : 'MISSING')
+    );
+
     // Verify the submitted CSRF token.
     verifyCsrf();
+
+    error_log('VACATION ADD POST: CSRF verification passed.');
 
     // Collect and clean form values.
     $name = trim($_POST['spot_name'] ?? '');
@@ -105,6 +115,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $rating,
                 $notes
             ]);
+
+            error_log('VACATION ADD POST: Database insert succeeded.');
 
             // Display a confirmation on the dashboard.
             setFlash('Vacation spot added successfully.');
