@@ -46,6 +46,7 @@ h3 {
 h4 {
     color: #176B78;
     font-family: Georgia, serif;
+    margin-top: 0;
 }
 
 /* Tagline class identifies the website description. */
@@ -116,13 +117,6 @@ nav a:focus {
     padding: 18px;
     border-left: 4px solid #238C9B;
     border-radius: 6px;
-}
-
-/* Styles all fourth-level headings consistently. */
-h4 {
-    color: #176B78;
-    font-family: Georgia, serif;
-    margin-top: 0;
 }
 
 /* Location class highlights destination information. */
