@@ -51,7 +51,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 // Diagnostic information without exposing cookie values or session IDs.
-// Diagnostic information without exposing cookie values or session IDs.
+
 $sessionFile = session_save_path() . '/sess_' . session_id();
 
 error_log('VACATION REQUEST: ' .
