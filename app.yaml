@@ -1,3 +1,8 @@
+kind: wasmer.io/App.v0
+owner: stevensharman1
+name: stevensharman1
+package: .
+
 volumes:
   - name: data
     mount: /data
