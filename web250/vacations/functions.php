@@ -29,6 +29,17 @@ if (session_status() === PHP_SESSION_NONE) {
 
     $sessionStarted = session_start();
 
+    error_log('VACATION REQUEST METHOD: ' . ($_SERVER['REQUEST_METHOD'] ?? 'UNKNOWN'));
+error_log('VACATION REQUEST URI: ' . ($_SERVER['REQUEST_URI'] ?? 'UNKNOWN'));
+error_log('VACATION REQUEST HOST: ' . ($_SERVER['HTTP_HOST'] ?? 'UNKNOWN'));
+error_log('VACATION SESSION NAME: ' . session_name());
+error_log('VACATION HTTPS STATUS: ' . (
+    (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    ? 'ON'
+    : 'OFF'
+));
+error_log('VACATION COOKIE NAMES: ' . implode(', ', array_keys($_COOKIE)));
+    
     error_log('VACATION DEBUG: Session start: ' .
         ($sessionStarted ? 'SUCCESS' : 'FAILED'));
 
