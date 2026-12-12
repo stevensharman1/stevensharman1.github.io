@@ -118,7 +118,10 @@ nav a:focus {
     border-radius: 6px;
 }
 
-.spot-item h4 {
+/* Styles all fourth-level headings consistently. */
+h4 {
+    color: #176B78;
+    font-family: Georgia, serif;
     margin-top: 0;
 }
 
