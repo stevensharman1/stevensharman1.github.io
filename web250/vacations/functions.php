@@ -1,24 +1,20 @@
 
 <?php
 
-// Use one consistent session name throughout the application.
-session_name('VACATIONSESSID');
-
+// Start one consistent, project-specific session.
 if (session_status() === PHP_SESSION_NONE) {
 
-    $isHttps = (
-        (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ||
-        (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
-    );
+    // A new name avoids conflicts with older session cookies.
+    session_name('VACATIONSESSID2026');
 
+    // Configure the session cookie for the Wasmer HTTPS project.
     ini_set('session.use_only_cookies', '1');
     ini_set('session.use_strict_mode', '1');
 
-    // Use the original root cookie path consistently.
     session_set_cookie_params([
         'lifetime' => 0,
-        'path' => '/',
-        'secure' => $isHttps,
+        'path' => '/web250/vacations/',
+        'secure' => true,
         'httponly' => true,
         'samesite' => 'Lax'
     ]);
@@ -33,23 +29,31 @@ function h($value): string {
 
 // Create or retrieve a security token.
 function csrfToken(): string {
-    if (empty($_SESSION['vacations_csrf'])) {
+    if (
+        !isset($_SESSION['vacations_csrf']) ||
+        !is_string($_SESSION['vacations_csrf']) ||
+        $_SESSION['vacations_csrf'] === ''
+    ) {
         $_SESSION['vacations_csrf'] = bin2hex(random_bytes(32));
     }
 
     return $_SESSION['vacations_csrf'];
 }
 
-// Verify submitted forms.
+// Verify submitted forms without creating a replacement token.
 function verifyCsrf(): void {
     $submittedToken = $_POST['csrf_token'] ?? '';
+    $sessionToken = $_SESSION['vacations_csrf'] ?? '';
 
     if (
         !is_string($submittedToken) ||
-        !hash_equals(csrfToken(), $submittedToken)
+        !is_string($sessionToken) ||
+        $submittedToken === '' ||
+        $sessionToken === '' ||
+        !hash_equals($sessionToken, $submittedToken)
     ) {
         http_response_code(403);
-        exit('Invalid request. Please return and try again.');
+        exit('Your session expired or the form was already outdated. Please return to the page, refresh it, and try again.');
     }
 }
 
