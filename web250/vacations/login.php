@@ -1,4 +1,3 @@
-
 <?php
 /*
  * Vacation Spots - Login
@@ -66,12 +65,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'Welcome back, ' . $user['first_name'] . '!'
                 );
 
-                // Confirm that the login information was saved.
-                if (!isLoggedIn()) {
-                    throw new RuntimeException(
-                        'Login information was not saved.'
-                    );
-                }
+                // Diagnostic checks before saving the session.
+                error_log(
+                    'VACATION LOGIN CHECK: User ID set: ' .
+                    (isset($_SESSION['vacations_user_id']) ? 'YES' : 'NO')
+                );
+
+                error_log(
+                    'VACATION LOGIN CHECK: Session fingerprint: ' .
+                    substr(hash('sha256', session_id()), 0, 12)
+                );
+
+                error_log(
+                    'VACATION LOGIN CHECK: Session data length: ' .
+                    strlen(session_encode())
+                );
 
                 // Write session data before redirecting.
                 if (!session_write_close()) {
@@ -221,5 +229,4 @@ $token = csrfToken();
 ></script>
 
 </body>
-
 </html>
