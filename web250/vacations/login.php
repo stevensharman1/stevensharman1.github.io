@@ -41,12 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 password_verify($password, $user['password_hash'])
             ) {
 
-                // Regenerate the session ID and remove the old session.
-                if (!session_regenerate_id(true)) {
-                    throw new RuntimeException(
-                        'Unable to regenerate the login session.'
-                    );
-                }
+                
 
                 // Store the authenticated user's information.
                 $_SESSION['vacations_user_id'] = (int)$user['user_id'];
